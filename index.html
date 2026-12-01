@@ -11,7 +11,10 @@
 <meta name="description" content="คู่มือแก้บัญชี X (Twitter) ถูกระงับ/ล็อก/ติดเงา พร้อมแบบประเมินสาเหตุและตัวช่วยร่างคำอุทธรณ์">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#ec5a4e">
+<!-- status bar matches the header (not the accent), so the top of the screen reads as one surface -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b151e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -310,6 +313,10 @@ dialog.sheet h3:focus{outline:none}
   .tiles.compact .tile .d{font-size:.74rem;line-height:1.35}
   .tiles.compact .tile::after{top:8px;right:8px;transform:none;width:18px;height:18px}
   .tiles{gap:10px;margin:20px 0}
+  /* status chips: one swipeable row instead of three wrapped rows; the chip cut at the screen edge shows there is more */
+  .seg{flex-wrap:nowrap;overflow-x:auto;margin:14px -16px;padding:2px 16px;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{white-space:nowrap;flex:none}
   .rowi{flex-wrap:wrap}
   .rowi .side:has(.stsel){flex-basis:100%;flex-wrap:nowrap}
   .stsel{width:auto;flex:1;min-width:0}
@@ -987,6 +994,9 @@ function renderSteps() {
   // shortcut: progress is keyed by step index, so editing a STEPS list can shift old ticks; fine while lists stay short
   const done = a.steps?.[st] || {}, n = list.filter((_, i) => done[i]).length, own = a !== scratch;
   $('#stepSeg').innerHTML = Object.entries(STATUS).map(([k, v]) => `<button data-stepst="${k}" aria-pressed="${k === st}">${v.th}</button>`).join('');
+  // on phones the chips scroll sideways: keep the chosen one in view
+  const seg = $('#stepSeg'), on = seg.querySelector('[aria-pressed=true]');
+  if (on && seg.scrollWidth > seg.clientWidth) seg.scrollLeft = on.offsetLeft - (seg.clientWidth - on.offsetWidth) / 2;
   $('#stepTitle').textContent = STATUS[st].full;
   $('#stepProg').textContent = own ? (n === list.length ? 'ทำครบแล้ว' : `ทำแล้ว ${n}/${list.length}`) : '';
   $('#stepProg').style.setProperty('--c', n === list.length ? 'var(--c-teal)' : 'var(--c-amber)');
@@ -1255,6 +1265,7 @@ function show(t) {
   renderTabbar();
   document.querySelectorAll('#nav button').forEach(b => b.dataset.go === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== tab);
+  if (tab === 'steps') renderSteps(); // chip scroll position can only be measured once the section is visible
   try { localStorage.setItem(KEY + '.tab', tab); } catch {}
   renderCrumbs();
   scrollTo(0, 0);
