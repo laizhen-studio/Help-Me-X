@@ -303,7 +303,13 @@ dialog.sheet h3:focus{outline:none}
   .addrow .btn{margin-top:14px}
   .qnav .next{min-width:0}
   .tile{flex:1 1 140px;padding:22px 12px 16px}
-  .tiles.compact .tile{flex-basis:100%}
+  /* question 1 on phones: same 2-up blocks as the other questions, just shorter */
+  .tiles.compact .tile{flex:1 1 140px;flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:92px;padding:22px 8px 12px;border-radius:16px}
+  .tiles.compact .tt{align-items:center}
+  .tiles.compact .tile b{font-size:.92rem}
+  .tiles.compact .tile .d{font-size:.74rem;line-height:1.35}
+  .tiles.compact .tile::after{top:8px;right:8px;transform:none;width:18px;height:18px}
+  .tiles{gap:10px;margin:20px 0}
   .rowi{flex-wrap:wrap}
   .rowi .side:has(.stsel){flex-basis:100%;flex-wrap:nowrap}
   .stsel{width:auto;flex:1;min-width:0}
