@@ -2,7 +2,11 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Help Me X">
 <title>Help Me X</title>
 <meta name="description" content="คู่มือแก้บัญชี X (Twitter) ถูกระงับ/ล็อก/ติดเงา พร้อมแบบประเมินสาเหตุและตัวช่วยร่างคำอุทธรณ์">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -263,16 +267,38 @@ dialog .btns{justify-content:center;margin-top:20px}
 dialog .btn{min-width:120px;justify-content:center}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px)}
 footer{color:var(--muted);font-size:.8rem;margin-top:40px;text-align:center}
+/* mobile app chrome: bottom tab bar + "more" sheet; hidden on desktop where the sidebar does this job */
+.tabbar{display:none}
+dialog.sheet{text-align:left;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
+dialog.sheet .grab{width:40px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+dialog.sheet h3{margin:0 0 8px}
+.sheetrow{display:flex;align-items:center;gap:14px;width:100%;padding:12px 10px;border:0;border-radius:12px;background:none;font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.sheetrow:hover{background:var(--hover)}
+.sheetrow[aria-current=page]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.sheetrow .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--bg);color:var(--accent);flex:none;margin:0}
+dialog.sheet h3:focus{outline:none}
+.sheetrow .meta{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
 
 @media (max-width:900px){
   /* auto first row: otherwise a short page stretches the sticky header to fill 100vh */
   .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
-  aside{position:sticky;top:0;z-index:10;height:auto;padding:10px 16px;gap:8px;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
-  .brand small,.promo,.who label,.who .pill{display:none}
+  aside{position:sticky;top:0;z-index:10;height:auto;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;gap:12px;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .brand{font-size:.98rem;gap:8px;padding:0}
+  .logo{width:32px;height:32px;border-radius:10px}
+  .brand small,.promo,.who label,.who .pill,aside nav{display:none}
   .who{padding:0;background:none}
-  nav{grid-column:1/-1;flex-direction:row;overflow-x:auto;margin:0 -16px;padding:0 16px}
-  nav button{white-space:nowrap;padding:7px 12px}
-  main{padding:18px 16px 56px}
+  .who select{padding:7px 10px;font-size:.9rem;background:var(--bg)}
+  main{padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--side);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgb(60 20 30/.06)}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--muted);font:inherit;font-size:.7rem;padding:4px 0;cursor:pointer}
+  .tabbar button svg.i{width:22px;height:22px;padding:4px 14px;box-sizing:content-box;border-radius:99px}
+  .tabbar button[aria-current=page]{color:var(--accent);font-weight:600}
+  .tabbar button[aria-current=page] svg.i{background:var(--accent-soft)}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  dialog.sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0}
+  .hero{flex-direction:column;align-items:stretch;gap:14px}
+  .hero .htext{min-width:0}
+  .hero .btn{justify-content:center}
   .two,.fields,.addrow{grid-template-columns:1fr}
   .addrow .btn{margin-top:14px}
   .qnav .next{min-width:0}
@@ -507,6 +533,12 @@ footer{color:var(--muted);font-size:.8rem;margin-top:40px;text-align:center}
 <footer >เว็บนี้ไม่ใช่บริการของ X Corp. และข้อมูลทั้งหมดเก็บในเบราว์เซอร์ของคุณเท่านั้น  สร้างโดย คุณ XZH01EN· <span data-updated></span></footer>
 </main>
 </div>
+<nav class="tabbar" id="tabbar" aria-label="เมนูหลัก"></nav>
+<dialog class="sheet" id="moreSheet" aria-labelledby="moreTitle">
+  <div class="grab"></div>
+  <h3 id="moreTitle" tabindex="-1" autofocus>เมนูทั้งหมด</h3>
+  <div id="moreList"></div>
+</dialog>
 <div id="toast" role="status" hidden></div>
 <dialog id="ask" aria-labelledby="askTitle">
   <form method="dialog">
@@ -535,6 +567,7 @@ const ICONS = {
   eyeoff:'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   left:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  menu:'<path d="M3 12h18M3 6h18M3 18h18"/>',
   right:'<path d="M5 12h14M12 5l7 7-7 7"/>',
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
   shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
@@ -1199,14 +1232,33 @@ function sbHistory(a) {
 }
 
 // ---------- events ----------
+// mobile bottom bar: the four steps of a case, everything else under "เพิ่มเติม"
+const TABBAR = {home: 'หน้าหลัก', steps: 'ขั้นตอน', quiz: 'ประเมิน', mail: 'อุทธรณ์'};
+const TAB_DESC = {home: 'ขั้นต่อไปและภาพรวม', acc: 'เพิ่ม เลือก และสำรองบัญชี', steps: 'ทำตามทีละขั้นตามสถานะ', shadow: 'เช็ค 4 ข้อว่าติดเงาไหม',
+  quiz: 'หาว่าผิดกฎข้อไหน', mail: 'ข้อความภาษาอังกฤษพร้อมคำแปล', prevent: 'เช็คลิสต์และสิ่งที่ห้ามทำ', news: 'ข่าวและลิงก์ช่วยเหลือ'};
+function renderTabbar() {
+  const cur = k => k === tab ? 'aria-current="page"' : '';
+  $('#tabbar').innerHTML = Object.entries(TABBAR).map(([k, t]) => `<button data-go="${k}" ${cur(k)}>${ic(TABS[k][1])}<span>${t}</span></button>`).join('')
+    + `<button id="moreBtn" ${TABBAR[tab] ? '' : 'aria-current="page"'} aria-haspopup="dialog">${ic('menu')}<span>เพิ่มเติม</span></button>`;
+  $('#moreList').innerHTML = Object.entries(TABS).map(([k, [t, i]]) =>
+    `<button class="sheetrow" data-go="${k}" ${cur(k)}><span class="ico">${ic(i)}</span><span>${t}<span class="meta">${TAB_DESC[k]}</span></span></button>`).join('');
+}
 function show(t) {
   tab = TABS[t] ? t : 'home';
+  if ($('#moreSheet').open) $('#moreSheet').close();
+  renderTabbar();
   document.querySelectorAll('#nav button').forEach(b => b.dataset.go === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== tab);
   try { localStorage.setItem(KEY + '.tab', tab); } catch {}
   renderCrumbs();
   scrollTo(0, 0);
 }
+document.addEventListener('click', e => { if (e.target.closest('#moreBtn')) $('#moreSheet').showModal(); });
+// tap on the dimmed backdrop closes the sheet (a click inside its padding must not)
+$('#moreSheet').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) e.currentTarget.close();
+});
 // the output panel is page state, not account state: clear it so one account's appeal never shows under another
 function setOutput(subject = '', body = '', th = '') {
   $('#mailSubject').value = subject; $('#mailOut').value = body;
