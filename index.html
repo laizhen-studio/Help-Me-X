@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help Me X</title>
+<meta name="description" content="คู่มือแก้บัญชี X (Twitter) ถูกระงับ/ล็อก/ติดเงา พร้อมแบบประเมินสาเหตุและตัวช่วยร่างคำอุทธรณ์">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ec5a4e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf3f0;--surface:#fff;--side:#fff;--hover:#faf1ee;--text:#2a1a2e;--muted:#675b6a;--line:#f1e3df;
+  --accent:#ec5a4e;--accent-ink:#fff;--accent-soft:#fde5e0;
+  --c-red:#d93d42;--c-amber:#c9731c;--c-purple:#8e4ec6;--c-blue:#3e63dd;--c-gray:#868391;--c-teal:#12a594;--c-pink:#d6409f;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161118;--surface:#211a24;--side:#1b151e;--hover:#2a2130;--text:#f4ebf2;--muted:#bcb0bb;--line:#342a39;
+  --accent:#ff7d70;--accent-ink:#1d0d0b;--accent-soft:#3b2326;
+  --c-red:#ff6b6f;--c-amber:#f0a14a;--c-purple:#c49bf0;--c-blue:#8aa4ff;--c-gray:#a9a6b3;--c-teal:#3dd6c0;--c-pink:#f37dc4;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif}
+h1,h2,h3{line-height:1.3}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;padding:0 4px}
+.brand small{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.who{background:var(--accent-soft);border-radius:16px;padding:12px 14px}
+.who label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.who select{background:var(--surface);border-color:transparent;font-weight:600}
+.who .pill{margin-top:8px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;background:none;border-radius:10px;color:var(--muted);font:inherit;cursor:pointer;text-align:left}
+nav button:hover{background:var(--hover);color:var(--text)}
+nav button[aria-current=page]{color:var(--accent);background:var(--accent-soft);font-weight:600}
+.promo{margin-top:auto;background:linear-gradient(160deg,#f6a59c,#ec5a4e);color:#fff;border-radius:18px;padding:20px 18px;text-align:center}
+.promo svg.i{display:block;width:44px;height:44px;stroke-width:1.4;margin:0 auto 8px}
+.promo b{display:block}
+.promo p{margin:6px 0 12px;font-size:.88rem;opacity:.95}
+.promo .btn{background:#fff;color:#c63d33}
+
+main{padding:26px 36px 72px;width:100%;max-width:1100px;margin:0 auto}
+/* fixed-width action slot keeps the status selects aligned whether a row shows "เลือก" or "กำลังดู" */
+.stsel{width:250px;text-overflow:ellipsis}
+.slot{min-width:76px;justify-content:center;text-align:center}
+.slot.current{display:inline-block;font-size:.84rem;font-weight:600;color:var(--accent);padding:6px 0}
+.iconbtn{display:grid;place-items:center;width:34px;height:34px;margin-left:10px;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer}
+.iconbtn:hover{background:color-mix(in srgb,var(--c-red) 12%,transparent);color:var(--c-red)}
+.iconbtn svg.i{width:18px;height:18px}
+.crumbs{font-size:.8rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.crumbs b{color:var(--accent);font-weight:500}
+section[hidden]{display:none}
+.page{font-size:1.65rem;margin:8px 0 4px}
+.muted{color:var(--muted);font-size:.9rem}
+.section-h{font-size:1.1rem;margin:30px 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:16px 0}
+.card h3{margin:0 0 10px;font-size:1.05rem}
+.warn{border-left:4px solid var(--c-amber)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two .card{margin:0}
+
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:20px}
+.action{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;font:inherit;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .15s}
+.action:hover{border-color:var(--accent);transform:translateY(-1px)}
+.action .t{color:var(--accent);font-weight:600;display:flex;gap:8px;align-items:center}
+
+.list{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rowi{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.rowi:last-child{border-bottom:0}
+.rowi .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);flex:none}
+.rowi .main{flex:1;min-width:0}
+.rowi .main b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowi .meta{font-size:.82rem;color:var(--muted)}
+.rowi .side{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:16px;border-color:color-mix(in srgb,var(--accent) 30%,transparent);background:linear-gradient(135deg,var(--surface) 55%,var(--accent-soft))}
+.hero .htext{flex:1;min-width:240px}
+.hero h3{font-size:1.35rem;margin:6px 0 4px}
+.hero p{margin:0 0 6px}
+.hero .btn{flex:none}
+.newstools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.newstools input{max-width:300px;background:var(--surface)}
+.pill.new{--c:var(--accent)}
+a.linkrow{color:inherit;text-decoration:none}
+a.linkrow:hover{background:var(--hover)}
+.linkrow .go{color:var(--accent);font-weight:600;font-size:.86rem;white-space:nowrap}
+.rowi .host{font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+.ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ncard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;padding:16px 18px;color:var(--text);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s}
+a.ncard:hover{border-color:var(--accent);border-top-color:var(--c);transform:translateY(-2px)}
+.ncard .ntop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ncard .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.ncard b{line-height:1.45}
+.ncard .nnote{font-size:.86rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .nfoot{margin-top:auto;padding-top:4px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.ncard .go{color:var(--accent);font-weight:600;white-space:nowrap}
+.ncards .empty{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.pill{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);font-weight:600;white-space:nowrap}
+
+label{display:block;font-size:.86rem;margin:12px 0 4px;color:var(--muted)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+textarea{min-height:110px;resize:vertical}
+#mailOut{min-height:340px;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;line-height:1.55}
+/* button sits on the input baseline; input and button heights already match (padding + line-height) */
+.idrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;margin:2px 0;background:none;border:1px solid transparent;border-radius:12px;text-align:left;font:inherit;color:var(--text);cursor:pointer}
+.idrow:hover{background:var(--hover)}
+.idrow[aria-pressed=true]{background:color-mix(in srgb,var(--c) 10%,transparent);border-color:color-mix(in srgb,var(--c) 35%,transparent)}
+.idrow .main{flex:1}
+.benefits{display:flex;flex-direction:column;align-items:center;gap:4px}
+.benefits b{color:var(--text)}
+.benefits ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+.benefits li{display:flex;align-items:center;gap:6px;font-size:.88rem}
+.benefits svg.i{width:16px;height:16px;color:var(--accent)}
+.addrow{display:grid;grid-template-columns:1fr 1fr auto;gap:0 12px;align-items:end}
+.addrow .btn{justify-content:center;white-space:nowrap}
+.addrow .btn svg.i{width:18px;height:18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn.plain{background:none;color:var(--text);padding:11px 4px}
+.btn.sm{padding:6px 12px;font-size:.84rem;font-weight:500}
+.btn:disabled{opacity:.35;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-weight:500;cursor:pointer;margin-top:22px}
+
+/* quiz — one question at a time */
+.quiz{text-align:center;max-width:860px;margin:18px auto 0}
+.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;font-weight:600;margin:0}
+.qtitle{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:4px 0 6px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;max-width:300px;margin:0 auto 22px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.eyebrow .h{text-transform:none;letter-spacing:.02em}
+.qhint{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 12px;border-radius:999px}
+/* flex + centered so a short last row sits in the middle instead of hanging left */
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:26px 0}
+.tile{position:relative;flex:0 1 250px;background:var(--surface);border:2px solid transparent;border-radius:20px;padding:24px 18px 20px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;font:inherit;color:var(--text);box-shadow:0 1px 3px rgb(80 30 30/.05);transition:border-color .15s,background .15s}
+.tile:hover{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.tile .tt{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tile b{font-size:1rem}
+.tile .d{font-size:.82rem;color:var(--muted);line-height:1.5}
+.tile .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+/* empty square = pick many, empty circle = pick one; filled with ✓ once chosen */
+.tile::after{content:"";position:absolute;top:12px;right:12px;width:20px;height:20px;box-sizing:border-box;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:.72rem}
+.tiles.single .tile::after{border-radius:50%}
+.tile[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.tile[aria-pressed=true]::after{content:"✓";background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* question 1 has 13 options: compact chips so the buttons stay in view */
+.tiles.compact .tile{flex-basis:260px;min-height:0;padding:12px 42px 12px 16px;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;border-radius:14px}
+.tiles.compact .tt{align-items:flex-start;gap:0}
+.tiles.compact .tile::after{top:50%;transform:translateY(-50%)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qnav .next{min-width:210px;justify-content:space-between}
+.result{text-align:left;margin:26px 0}
+.result .why{display:block;font-size:.82rem;color:var(--text);margin-top:2px}
+.nextsteps{text-align:left}
+.linkbtn.inline{margin:0;padding:0;font-size:inherit}
+
+/* steps timeline */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.seg button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.timeline{list-style:none;padding:0;margin:6px 0 0;counter-reset:s}
+.timeline li{counter-increment:s;position:relative;padding:5px 0 22px 52px}
+.timeline li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.timeline li::after{content:"";position:absolute;left:16px;top:40px;bottom:2px;width:2px;background:var(--line)}
+.timeline li:last-child::after{display:none}
+ul.plain{padding-left:20px;margin:0}ul.plain li{margin:6px 0}
+
+/* author display rules beat the UA [hidden] rule, so make hidden always win */
+[hidden]{display:none!important}
+#stepBody li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#stepBody li.done::before{content:"✓";background:color-mix(in srgb,var(--c-teal) 16%,transparent);color:var(--c-teal)}
+#stepBody li.done .stxt{color:var(--muted)}
+.stxt .btn{margin-top:8px}
+.stxt .btn svg.i{width:16px;height:16px}
+.stdone{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:.84rem;color:var(--muted);white-space:nowrap;cursor:pointer;flex:none}
+.stdone input{width:18px;height:18px;margin:0;accent-color:var(--c-teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:.74rem;padding:1px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--c-teal);border-color:color-mix(in srgb,var(--c-teal) 35%,transparent)}
+.chip.bad{color:var(--c-red);border-color:color-mix(in srgb,var(--c-red) 35%,transparent)}
+.btn.danger{color:var(--c-red)}
+.btn.danger:hover{border-color:var(--c-red)}
+.pvhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pvitem{display:flex;gap:12px;align-items:flex-start;padding:12px 8px;margin:0;border-bottom:1px solid var(--line);color:var(--text);font-size:1rem;cursor:pointer;border-radius:10px}
+.pvitem:last-child{border-bottom:0}
+.pvitem:hover{background:var(--hover)}
+.pvitem input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--c-teal)}
+.pvitem .meta{display:block;font-size:.84rem;color:var(--muted)}
+.pvitem input:checked + span b{color:var(--muted);text-decoration:line-through}
+.dolist{list-style:none;padding:0;margin:0}
+.dolist li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.dolist li:last-child{border-bottom:0}
+.dolist li::before{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:1px}
+.dolist.do li::before{content:"✓";background:color-mix(in srgb,var(--c-teal) 16%,transparent);color:var(--c-teal)}
+.dolist.dont li::before{content:"✕";background:color-mix(in srgb,var(--c-red) 14%,transparent);color:var(--c-red)}
+.dolist .meta{display:block;font-size:.84rem;color:var(--muted)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cta .muted{display:block}
+.sbprog{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.86rem;color:var(--muted)}
+.sbprog .bar{flex:1;max-width:none;margin:0}
+.sbh{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sbh:last-child{border-bottom:0}
+.sbh .meta{min-width:150px;font-size:.84rem;color:var(--muted)}
+.sbh .bad{color:var(--c-red);font-size:.86rem;font-weight:600}
+.sbh .okt{color:var(--c-teal);font-size:.86rem;font-weight:600}
+.sbdots{display:inline-flex;gap:4px}
+.sbdot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.sbdot.ok{background:color-mix(in srgb,var(--c-teal) 16%,transparent);color:var(--c-teal);border-color:transparent}
+.sbdot.bad{background:color-mix(in srgb,var(--c-red) 14%,transparent);color:var(--c-red);border-color:transparent}
+.sbcheck{display:flex;gap:16px;align-items:flex-start;border-left:4px solid var(--line)}
+.sbcheck.ok{border-left-color:var(--c-teal)}
+.sbcheck.bad{border-left-color:var(--c-red)}
+.sbcheck .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.sbcheck.ok .num{background:color-mix(in srgb,var(--c-teal) 16%,transparent);color:var(--c-teal)}
+.sbcheck.bad .num{background:color-mix(in srgb,var(--c-red) 14%,transparent);color:var(--c-red)}
+.sbcheck .body{flex:1;min-width:0}
+.sbcheck h3{margin:4px 0}
+.sbcheck p{margin:0 0 4px}
+.sbcheck .okline{font-size:.88rem;color:var(--muted)}
+.sbrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg2 button{border:0;background:var(--surface);padding:7px 16px;font:inherit;font-size:.86rem;cursor:pointer;color:var(--muted)}
+.seg2 button+button{border-left:1px solid var(--line)}
+.seg2 button[data-v=ok][aria-pressed=true]{background:color-mix(in srgb,var(--c-teal) 16%,transparent);color:var(--c-teal);font-weight:600}
+.seg2 button[data-v=bad][aria-pressed=true]{background:color-mix(in srgb,var(--c-red) 14%,transparent);color:var(--c-red);font-weight:600}
+.outempty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:36px 20px;border:1px dashed var(--line);border-radius:14px;background:var(--bg);color:var(--muted);font-size:.9rem}
+.outempty .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:4px}
+.outempty b{color:var(--text);font-size:1rem}
+.subh{margin:20px 0 2px;font-size:1rem}
+.story{margin-top:16px;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
+.story h4{margin:0 0 4px;font-size:1rem;display:flex;align-items:center;gap:8px}
+.story textarea{background:var(--surface);min-height:90px}
+.story .btn.sm{margin-top:8px}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.tips{margin:6px 0 0;padding-left:20px;font-size:.84rem;color:var(--muted)}
+.tips li{margin:2px 0}
+.err{color:var(--c-red);font-size:.88rem;margin:8px 0 0}
+.err:empty{display:none}
+.note{font-size:.86rem;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--c,var(--c-gray)) 13%,transparent)}
+.note:empty{display:none}
+.ff{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ff > span{color:var(--muted);font-size:.84rem;width:84px;flex:none}
+.ff code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.th{margin:16px 0 4px;background:var(--bg);border-radius:12px;padding:10px 14px}
+details.th summary{cursor:pointer;font-weight:600}
+.thbox{white-space:pre-wrap;font-size:.9rem;margin-top:8px}
+dialog{border:0;border-radius:20px;padding:26px 24px 20px;background:var(--surface);color:var(--text);width:min(420px,calc(100% - 32px));box-shadow:0 24px 64px rgb(40 10 20/.28);text-align:center}
+dialog::backdrop{background:rgb(40 15 25/.45)}
+dialog .ico{width:52px;height:52px;border-radius:16px;margin:0 auto 12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+dialog h3{margin:0 0 6px;font-size:1.15rem}
+dialog p{margin:0;color:var(--muted)}
+dialog .btns{justify-content:center;margin-top:20px}
+dialog .btn{min-width:120px;justify-content:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px)}
+footer{color:var(--muted);font-size:.8rem;margin-top:40px;text-align:center}
+
+@media (max-width:900px){
+  /* auto first row: otherwise a short page stretches the sticky header to fill 100vh */
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  aside{position:sticky;top:0;z-index:10;height:auto;padding:10px 16px;gap:8px;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .brand small,.promo,.who label,.who .pill{display:none}
+  .who{padding:0;background:none}
+  nav{grid-column:1/-1;flex-direction:row;overflow-x:auto;margin:0 -16px;padding:0 16px}
+  nav button{white-space:nowrap;padding:7px 12px}
+  main{padding:18px 16px 56px}
+  .two,.fields,.addrow{grid-template-columns:1fr}
+  .addrow .btn{margin-top:14px}
+  .qnav .next{min-width:0}
+  .tile{flex:1 1 140px;padding:22px 12px 16px}
+  .tiles.compact .tile{flex-basis:100%}
+  .rowi{flex-wrap:wrap}
+  .rowi .side:has(.stsel){flex-basis:100%;flex-wrap:nowrap}
+  .stsel{width:auto;flex:1;min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="logo" id="logo"></span><div>Help Me X<small>ฉันมาเพื่อช่วยกู้บัญชี X ที่มีปัญหา</small></div></div>
+  <div class="who"><label for="accPick">กำลังดูบัญชี</label><select id="accPick"></select><div id="whoStatus"></div></div>
+  <nav id="nav" aria-label="เมนูหลัก"></nav>
+  <div class="promo" id="promo"></div>
+</aside>
+
+<main>
+<div class="crumbs" id="crumbs"></div>
+
+<section id="home">
+  <h2 class="page">ศูนย์ช่วยกู้บัญชี X</h2>
+  <p class="muted">ช่วยหาสาเหตุ แก้ให้ถูกจุด และเขียนคำอุทธรณ์ถึง X ข้อมูลทั้งหมดเก็บในเบราว์เซอร์นี้เท่านั้น</p>
+  <div class="card hero" id="homeHero"></div>
+  <p class="note" style="--c:var(--c-amber)"><b>เว็บนี้ช่วยเพิ่มโอกาส แต่ไม่รับประกันผล</b> การปลดหรือไม่ปลดเป็นการตัดสินของ X เท่านั้น ถ้าอุทธรณ์ไม่ผ่าน ให้ตั้งสถานะบัญชีเป็น "อุทธรณ์ไม่ผ่าน" แล้วทำตามขั้นตอนต่อ</p>
+  <h3 class="section-h">บัญชีของคุณ</h3>
+  <div class="list" id="homeAccs"></div>
+  <h3 class="section-h">ร่างคำอุทธรณ์ล่าสุด</h3>
+  <div class="list" id="homeDrafts"></div>
+  <h3 class="section-h">เมนูทั้งหมด</h3>
+  <div class="actions" id="homeActions" style="margin-top:0"></div>
+</section>
+
+<section id="news" hidden>
+  <h2 class="page">ข่าวและลิงก์</h2>
+  <p class="muted">ข่าวและลิงก์ที่คัดมาแล้ว ดูป้ายสีเพื่อแยกว่าข่าวไหน <b>ยืนยันแล้ว</b> และข่าวไหนเป็นแค่ <b>รายงานที่ยังไม่ยืนยัน</b> อย่าทำตามข่าวลือก่อนอ่านให้ครบ</p>
+  <div class="newstools">
+    <div class="seg" id="newsFilter" style="margin:0"></div>
+    <input id="newsSearch" type="search" placeholder="ค้นหา เช่น แลกฟอล, อุทธรณ์" aria-label="ค้นหาข่าวและลิงก์">
+  </div>
+  <h3 class="section-h">ข่าวล่าสุด</h3>
+  <div class="ncards" id="newsList"></div>
+  <h3 class="section-h">ลิงก์ที่มีประโยชน์</h3>
+  <p class="muted" style="margin:-6px 0 12px">ลิงก์ช่วยเหลือและคู่มือที่ใช้ได้ตลอด กดแล้วจะเปิดในแท็บใหม่ ดูชื่อเว็บใต้หัวข้อก่อนกดทุกครั้ง</p>
+  <div class="list" id="linkList"></div>
+</section>
+
+<section id="acc" hidden>
+  <h2 class="page">บัญชีของฉัน</h2>
+  <p class="muted">แต่ละบัญชีเก็บสถานะ คำตอบแบบประเมิน และร่างคำอุทธรณ์แยกกัน</p>
+  <div class="card">
+    <h3>เพิ่มบัญชีที่มีปัญหา</h3>
+    <div class="addrow">
+      <div><label for="newHandle">ชื่อผู้ใช้ (@handle)</label><input id="newHandle" placeholder="@username" autocomplete="off"></div>
+      <div><label for="newStatus">อาการที่เจอ</label><select id="newStatus"></select></div>
+      <button class="btn" id="addAcc"><span id="addIco"></span>เพิ่มบัญชี</button>
+    </div>
+    <p class="err" id="accErr" role="alert"></p>
+  </div>
+  <div class="list" id="accList"></div>
+  <div class="card">
+    <h3>ไม่แน่ใจว่าบัญชีเป็นอะไร?</h3>
+    <p class="muted" style="margin:-4px 0 8px">กดอาการที่ตรงกับบัญชีของคุณ ระบบจะเลือกให้ในฟอร์มด้านบน</p>
+    <div id="identify"></div>
+  </div>
+  <div class="card">
+    <h3>สำรองและลบข้อมูล</h3>
+    <p class="muted" style="margin:0">ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์นี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่องจะหายหมด ให้ดาวน์โหลดไฟล์สำรองเก็บไว้ แล้วนำเข้าในเครื่องใหม่</p>
+    <div class="btns">
+      <button class="btn ghost" id="exportBtn">ดาวน์โหลดไฟล์สำรอง</button>
+      <button class="btn ghost" id="importBtn">นำเข้าไฟล์สำรอง</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button class="btn ghost danger" id="wipeBtn">ลบข้อมูลทั้งหมดในเครื่องนี้</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0">ไฟล์สำรองมีอีเมลและเรื่องที่คุณเล่าไว้ เก็บในที่ปลอดภัย และอย่าส่งให้คนอื่น · ถ้าใช้คอมพิวเตอร์สาธารณะ ให้กดลบข้อมูลทุกครั้งที่ใช้เสร็จ</p>
+  </div>
+</section>
+
+<section id="steps" hidden>
+  <h2 class="page">ขั้นตอนแก้ไข</h2>
+  <p class="muted">เลือกอาการเพื่อดูขั้นตอน (ค่าเริ่มต้นตามสถานะของบัญชีที่เลือก)</p>
+  <div class="seg" id="stepSeg"></div>
+  <details class="card" id="msgBox">
+    <summary><b>เจอข้อความจาก X แบบนี้ไหม?</b> <span class="muted">กดเพื่อดูความหมายและสิ่งที่ต้องทำ</span></summary>
+    <div id="msgList" style="margin-top:8px"></div>
+    <p class="muted" style="margin:10px 0 0">ข้อความจริงอาจต่างจากนี้เล็กน้อย และ X อาจส่งเป็นภาษาไทยหรือภาษาอังกฤษก็ได้</p>
+  </details>
+  <div class="card">
+    <div class="pvhead"><h3 id="stepTitle" style="margin:0"></h3><span class="pill" id="stepProg"></span></div>
+    <p class="note" id="stepNote" style="--c:var(--c-amber)"></p>
+    <ol class="timeline" id="stepBody" style="margin-top:16px"></ol>
+  </div>
+  <div class="card warn">
+    <h3>ข้อห้ามสำคัญ</h3>
+    <ul class="plain">
+      <li><b>ห้ามสร้างบัญชีใหม่มาใช้แทน</b>ระหว่างถูกระงับ เพราะนับเป็นการเลี่ยงแบน (Ban evasion) และอาจทำให้ทุกบัญชีถูกระงับถาวร</li>
+      <li>ห้ามส่งอุทธรณ์ซ้ำ ๆ ให้ส่งครั้งเดียว แล้วตอบกลับในเธรดอีเมลเดิม</li>
+      <li>ถ้าเผลอสร้างบัญชีใหม่ไปแล้ว ให้หยุดใช้บัญชีนั้นทันที และอย่าใช้บัญชีนั้นยื่นอุทธรณ์แทนบัญชีเดิม เพราะจะเป็นหลักฐานว่าเลี่ยงแบน</li>
+      <li>ห้ามจ้างหรือซื้อบริการ "ปลดแบน" ส่วนใหญ่เป็นมิจฉาชีพที่หลอกเอารหัสผ่าน</li>
+      <li>เขียนตามความจริงเสมอ เว็บนี้ช่วยเรียบเรียงข้อความเท่านั้น ไม่รับประกันผล คนตัดสินคือ X</li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz" hidden><div class="quiz" id="quizBody"></div></section>
+
+<section id="mail" hidden>
+  <h2 class="page">ร่างคำอุทธรณ์</h2>
+  <p class="muted">X รับอุทธรณ์ผ่านฟอร์มออนไลน์เป็นภาษาอังกฤษ (ไม่ได้ส่งเป็นอีเมล) เว็บนี้ช่วยเรียบเรียงข้อความให้ พร้อมคำแปลไทยให้อ่านจนเข้าใจก่อนส่ง</p>
+  <div class="two" style="margin-top:16px;align-items:start">
+    <div class="card">
+      <h3>1. ข้อมูลสำหรับร่าง</h3>
+      <label for="fEmail">อีเมลที่ผูกกับบัญชี</label><input id="fEmail" type="email" placeholder="you@example.com">
+      <label for="fName">ชื่อ-นามสกุล (ไม่ใส่ก็ได้)</label><input id="fName" placeholder="Your full name">
+      <label for="fPurposeKey">ใช้บัญชีนี้ทำอะไร</label>
+      <select id="fPurposeKey"></select>
+      <div id="purposeOther" hidden>
+        <label for="fPurpose">เขียนเอง (ภาษาอังกฤษ ถ้าพิมพ์ไทย ให้กดแปลแล้ววางคำแปลแทน)</label>
+        <input id="fPurpose" placeholder="e.g. sharing recipes and cooking tips">
+        <a class="btn ghost sm" id="trPurpose" target="_blank" rel="noopener" style="margin-top:8px">แปลเป็นภาษาอังกฤษด้วย Google ↗</a>
+      </div>
+      <label for="fTone">แนวทางการเขียน</label>
+      <select id="fTone">
+        <option value="mistake">เชื่อว่าระบบเข้าใจผิด (ไม่ได้ทำผิด)</option>
+        <option value="admit">ยอมรับว่าพลาด ขอโอกาสแก้ไข</option>
+        <option value="hacked">บัญชีถูกแฮก / มีคนอื่นใช้</option>
+      </select>
+      <p class="note" id="toneNote"></p>
+      <div class="story">
+        <h4>เล่าเหตุการณ์ของคุณเอง <span class="pill" style="--c:var(--c-red)">จำเป็น</span></h4>
+        <p class="muted" style="margin:0">เขียน 1–3 ประโยคด้วยคำของคุณเอง ว่าเกิดอะไรขึ้นก่อนโดน และแก้ไขอะไรไปแล้ว เพราะถ้าทุกคนส่งข้อความเหมือนกัน X อาจมองว่าเป็นข้อความสำเร็จรูป</p>
+
+        <label for="fThai">ขั้นที่ 1: เล่าเป็นภาษาไทย (ข้ามได้ ถ้าเขียนภาษาอังกฤษเองได้)</label>
+        <textarea id="fThai" placeholder="เช่น สัปดาห์ที่แล้วฉันเข้าร่วมโพสต์แลกฟอล และกดติดตามประมาณ 200 บัญชีในคืนเดียว ตอนนี้ลบโพสต์นั้นและออกจากกลุ่มแล้ว"></textarea>
+        <ul class="tips">
+          <li>ใช้ประโยคสั้น ๆ ประโยคละเรื่อง</li>
+          <li>ใส่วันที่และตัวเลขให้ชัด เช่น "28 พ.ย." หรือ "ประมาณ 200 บัญชี"</li>
+          <li>เลี่ยงคำแสลง เช่น เขียน "กดติดตามคนจำนวนมากในเวลาสั้น ๆ" แทน "ฟอลรัว" เพราะเครื่องแปลจะแปลผิด</li>
+        </ul>
+        <a class="btn ghost sm" id="trTo" target="_blank" rel="noopener">แปลเป็นภาษาอังกฤษด้วย Google ↗</a>
+
+        <label for="fDetails">ขั้นที่ 2: วางคำแปลภาษาอังกฤษตรงนี้</label>
+        <textarea id="fDetails" placeholder="e.g. Last week I joined a follow-for-follow post and followed about 200 accounts in one night. I have deleted that post and left the group."></textarea>
+        <a class="btn ghost sm" id="trBack" target="_blank" rel="noopener">ขั้นที่ 3: แปลกลับเป็นไทย เพื่อเช็คว่าความหมายตรง ↗</a>
+        <p class="muted" style="margin:8px 0 0">เมื่อกดปุ่มแปล ข้อความในกล่องจะถูกส่งไปที่ Google Translate ถ้าแปลกลับแล้วความหมายผิด ให้แก้ภาษาไทยในขั้นที่ 1 ให้สั้นและชัดขึ้น แล้วแปลใหม่</p>
+      </div>
+      <p class="muted" id="mailBasis"></p>
+      <div class="btns"><button class="btn" id="gen">สร้างข้อความ</button></div>
+      <p class="err" id="genErr" role="alert"></p>
+    </div>
+    <div class="card" id="outCard">
+      <h3>2. ตรวจ แล้วคัดลอกไปวางในฟอร์มของ X</h3>
+      <div class="outempty" id="outEmpty">
+        <span class="ico" id="outEmptyIco"></span>
+        <b>ยังไม่มีข้อความ</b>
+        <span>กรอกข้อมูลทางซ้าย อย่างน้อยช่อง "เล่าเหตุการณ์ของคุณเอง" แล้วกด "สร้างข้อความ" ข้อความภาษาอังกฤษพร้อมคำแปลไทยจะขึ้นตรงนี้</span>
+      </div>
+      <div id="outWrap" hidden>
+        <label for="mailOut">ข้อความอุทธรณ์ภาษาอังกฤษ (ช่อง Description) แก้ไขได้ <span id="charCount"></span></label>
+        <textarea id="mailOut"></textarea>
+        <details class="th" open>
+          <summary>คำแปลไทย: อ่านให้เข้าใจก่อนส่ง (ไม่ต้องคัดลอก)</summary>
+          <div class="thbox" id="mailTh"></div>
+          <p class="err" id="thStale" hidden>คุณแก้ข้อความภาษาอังกฤษแล้ว คำแปลนี้จึงเป็นของข้อความเดิม</p>
+        </details>
+        <h4 class="subh">คัดลอกไปวางในฟอร์มทีละช่อง</h4>
+        <p class="muted" style="margin:0">ชื่อช่องในฟอร์มจริงอาจต่างจากนี้เล็กน้อย</p>
+        <div id="formFields"></div>
+        <div class="btns">
+          <button class="btn" id="copy">คัดลอกข้อความ</button>
+          <a class="btn ghost" href="https://help.x.com/forms/account-access/appeals" target="_blank" rel="noopener">เปิดฟอร์มของ X ↗</a>
+          <button class="btn ghost" id="saveDraft">บันทึกร่าง</button>
+        </div>
+        <p class="muted" id="mailMsg" role="status"></p>
+        <input type="hidden" id="mailSubject">
+      </div>
+    </div>
+  </div>
+  <h3 class="section-h">ร่างที่บันทึกไว้ของบัญชีนี้</h3>
+  <div class="list" id="drafts"></div>
+</section>
+
+<section id="shadow" hidden>
+  <h2 class="page">เช็คติดเงา (Shadowban)</h2>
+  <p class="muted">X ไม่แจ้งว่าบัญชีติดเงา ต้องเช็คเองทีละข้อ ทำครบ 4 ข้อใช้เวลาประมาณ 5 นาที แล้วบันทึกผลแต่ละข้อไว้ ระบบจะสรุปผลและบอกวิธีแก้ให้</p>
+  <div class="card">
+    <label for="sbHandle" style="margin-top:0">ชื่อผู้ใช้ที่จะเช็ค</label><input id="sbHandle" placeholder="@username">
+    <p class="note" style="--c:var(--c-amber)"><b>ต้องเช็คจากมุมมองของคนอื่น</b> เพราะเจ้าของบัญชีจะเห็นทุกอย่างปกติเสมอ ให้เพื่อนช่วยเช็ค หรือเปิดลิงก์ในหน้าต่างไม่ระบุตัวตน (Incognito) แล้วล็อกอินด้วยบัญชีอื่น เพราะ X มักให้ล็อกอินก่อนค้นหา</p>
+    <p class="note" id="sbMismatch" style="--c:var(--c-red)"></p>
+    <p class="muted" id="sbExtra" style="margin:10px 0 0"></p>
+    <div class="sbprog"><div class="bar"><i id="sbBar"></i></div><span id="sbCount"></span></div>
+  </div>
+  <div id="sbChecks"></div>
+  <div class="card" id="sbSummary" aria-live="polite"></div>
+</section>
+
+<section id="prevent" hidden>
+  <h2 class="page">ป้องกันไม่ให้โดน</h2>
+  <p class="muted">ระบบอัตโนมัติของ X จับ "พฤติกรรมที่ไม่เหมือนคน" ได้ไวมาก ใช้เป็นเช็คลิสต์ทั้งก่อนโดน และหลังได้บัญชีคืน (ช่วงที่ระบบจับตามองเป็นพิเศษ)</p>
+  <div class="card warn">
+    <h3>สถานการณ์ช่วงนี้: แลกฟอล แลกยอด</h3>
+    <p class="muted" style="margin:-4px 0 10px" data-updated></p>
+    <p style="margin:0 0 8px"><b>ยืนยันแล้วจากกฎของ X:</b> นโยบาย Platform manipulation and spam ห้าม <i>"coordinating to exchange engagement"</i> คือการนัดกันแลก Follow, Like, Repost, Reply, Views และห้ามการฟอลแล้วอันฟอลจำนวนมาก (follow churn) ปี 2024 X บอกว่าระงับบัญชีด้วยเหตุผลนี้ไปประมาณ 800 ล้านบัญชี</p>
+    <p style="margin:0 0 8px"><b>มีรายงานแต่ X ยังไม่ประกาศเอง:</b> มีระลอกการระงับบัญชีที่เล็งโพสต์เรียกยอด เช่น "ตอบ yes แล้วจะฟอลกลับ" และผู้ใช้ไทยหลายคน รวมถึงบัญชีติ๊กฟ้า เล่าว่าโดนพร้อมกันในช่วงนี้ การจ่ายค่าติ๊กฟ้าไม่ได้ช่วยกันการโดนระงับ</p>
+    <b>ควรทำตอนนี้</b>
+    <ul class="plain">
+      <li>ลบโพสต์ "ฟอลกลับ 100%" "เมนต์รับฟอล" และโพสต์เรียกยอด</li>
+      <li>ออกจากกลุ่มหรือแชทแลกไลก์ แลกรีโพสต์ แลกฟอล</li>
+      <li>หยุดส่ง DM ข้อความเดิมให้หลายคน</li>
+      <li><b>อย่ารีบอันฟอลทีละเยอะ ๆ เพื่อ "ล้างบัญชี"</b> เพราะการอันฟอลจำนวนมากก็นับเป็นสแปมเหมือนกัน ให้ค่อย ๆ ทำทีละน้อยในหลายวัน</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="pvhead"><h3 style="margin:0">เช็คลิสต์ตั้งค่าบัญชี</h3><span class="pill" id="pvScore"></span></div>
+    <p class="muted" style="margin:6px 0 0">ตั้งค่าครั้งเดียว ช่วยให้กู้บัญชีได้ง่ายถ้าโดนล็อก และลดโอกาสถูกมองว่าเป็นบอท ติ๊กข้อที่ทำแล้ว ระบบจะจำไว้แยกตามบัญชี</p>
+    <div class="bar" style="max-width:none;margin:14px 0 6px"><i id="pvBar"></i></div>
+    <div id="pvList"></div>
+  </div>
+  <div class="two" style="margin-top:16px;align-items:start">
+    <div class="card"><h3>นิสัยที่ควรทำ</h3><ul class="dolist do" id="pvDo"></ul></div>
+    <div class="card"><h3>สิ่งที่ห้ามทำ</h3><ul class="dolist dont" id="pvDont"></ul></div>
+  </div>
+  <div class="card cta">
+    <div><b>อยากรู้ว่าตอนนี้บัญชีเสี่ยงตรงไหน?</b><span class="muted">ตอบคำถามสั้น ๆ 9 ข้อ แล้วดูว่าพฤติกรรมไหนเข้าข่ายผิดกฎ</span></div>
+    <button class="btn" data-go="quiz">ทำแบบประเมิน</button>
+  </div>
+</section>
+
+<footer >เว็บนี้ไม่ใช่บริการของ X Corp. และข้อมูลทั้งหมดเก็บในเบราว์เซอร์ของคุณเท่านั้น  สร้างโดย คุณ XZH01EN· <span data-updated></span></footer>
+</main>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="ask" aria-labelledby="askTitle">
+  <form method="dialog">
+    <div class="ico" id="askIco"></div>
+    <h3 id="askTitle"></h3>
+    <p id="askMsg"></p>
+    <div class="btns">
+      <button class="btn ghost" value="no" autofocus>ยกเลิก</button>
+      <button class="btn" value="yes" id="askYes"></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="news.js"></script>
+<script>
+const ICONS = {
+  bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  post:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  check:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/>',
+  eyeoff:'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  left:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  right:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+const STATUS = {
+  suspended: {th:'ถูกระงับ', full:'ถูกระงับ (Suspended)', c:'var(--c-red)', en:'suspended', subj:'Appeal: suspended account', how:'โปรไฟล์ขึ้นว่า Account suspended หรือได้อีเมลแจ้งว่าถูกระงับ'},
+  rejected:  {th:'อุทธรณ์ไม่ผ่าน', full:'อุทธรณ์ถูกปฏิเสธ (Appeal denied)', c:'var(--c-pink)', en:'suspended', subj:'Follow-up appeal with new information', how:'ได้อีเมลตอบอุทธรณ์ว่าข้อมูล "ไม่เพียงพอ" ที่จะเปลี่ยนคำตัดสิน'},
+  locked:    {th:'ถูกล็อก', full:'ถูกล็อก (Locked)', c:'var(--c-amber)', en:'locked, and I am unable to complete the verification process', subj:'Locked account - unable to verify', how:'ล็อกอินแล้วถูกบังคับให้ยืนยันเบอร์/อีเมล หรือแก้ปริศนา'},
+  limited:   {th:'ถูกจำกัด', full:'ถูกจำกัดการใช้งาน (Limited)', c:'var(--c-purple)', en:'temporarily limited', subj:'Appeal: account limitation', how:'เข้าได้ แต่โพสต์/ไลก์/รีโพสต์ไม่ได้ หรือมีแจ้งว่าจำกัดชั่วคราว'},
+  readonly:  {th:'อ่านอย่างเดียวถาวร', full:'อ่านอย่างเดียวถาวร (Permanent read-only)', c:'var(--c-red)', en:'placed in permanent read-only mode', subj:'Appeal: permanent read-only account', how:'ล็อกอินได้ แต่โพสต์/ไลก์/รีโพสต์ไม่ได้ และหน้าจอเขียนว่าเป็นแบบ "ถาวร" (permanent)'},
+  shadowban: {th:'ติดเงา', full:'ติดเงา (Shadowban)', c:'var(--c-blue)', en:'showing reduced visibility in search and replies', subj:'Reduced visibility on account', how:'ใช้งานได้ปกติ แต่คนอื่นค้นหาไม่เจอ หรือรีพลายถูกซ่อน'},
+  hacked:    {th:'ถูกแฮก', full:'ถูกแฮก (Hacked)', c:'var(--c-teal)', en:'taken over by someone else, and I can no longer access it', subj:'Hacked account - request to regain access', how:'มีคนอื่นเปลี่ยนรหัสผ่าน/อีเมล หรือมีโพสต์ที่คุณไม่ได้ทำเอง'},
+  unsure:    {th:'ไม่แน่ใจ', full:'ไม่แน่ใจ', c:'var(--c-gray)', en:'restricted', subj:'Appeal: account restriction'},
+};
+const APPEAL = '<a href="https://help.x.com/forms/account-access/appeals" target="_blank" rel="noopener">ฟอร์มอุทธรณ์ของ X</a>';
+const STEPS = {
+  suspended: [
+    'ตรวจอีเมลที่ผูกกับบัญชี รวมถึงโฟลเดอร์ Spam/Promotions หาอีเมลจาก X ที่บอกเหตุผล',
+    'อย่าสร้างบัญชีใหม่มาใช้แทนระหว่างรอ',
+    'ทำ "ประเมินสาเหตุ" เพื่อดูว่าน่าจะผิดกฎข้อไหน',
+    'ถ้ายังล็อกอินได้ ให้ลบโพสต์ที่น่าจะผิด และถอนสิทธิ์แอปภายนอกที่ไม่รู้จัก',
+    'ร่างคำอุทธรณ์ที่เมนู "ร่างคำอุทธรณ์" แล้วยื่นใน ' + APPEAL + ' โดยเลือกหัวข้อ "My account is suspended" ส่งครั้งเดียวพอ',
+    'รอคำตอบทางอีเมล อาจใช้หลายวันถึงหลายสัปดาห์และไม่รับประกันผล ถ้า X ตอบกลับมา ให้ตอบในเธรดเดิม',
+    'ถ้าถูกปฏิเสธ ยื่นใหม่ได้โดยเพิ่มข้อมูลที่ยังไม่เคยบอก อย่าส่งข้อความเดิมซ้ำ',
+  ],
+  rejected: [
+    'อ่านอีเมลตอบกลับจาก X ให้ละเอียด ดูว่าระบุกฎข้อไหน แล้วเลือกเหตุผลนั้นในข้อแรกของ "ประเมินสาเหตุ" ถ้าอีเมลเขียนว่า "พฤติกรรมที่สร้างความเข้าใจผิด" ส่วนใหญ่หมายถึงพฤติกรรมเหมือนบอทหรือยอดปลอม ให้ดูหมวด สแปม / ปั่นระบบ และ แอบอ้างตัวตน',
+    'ถ้าอีเมลบอกว่า "เข้าสู่ระบบแล้วทำตามคำแนะนำบนหน้าจอ" ให้ล็อกอินที่ x.com ด้วยคอมพิวเตอร์ แล้วทำทุกขั้นจนจบ เช่น ยืนยันเบอร์/อีเมล แก้ปริศนา หรือลบโพสต์ที่ระบบเลือกไว้ แต่บางเคสจะเจอหน้า "อ่านอย่างเดียวถาวร" แทน ถ้าเจอ ให้เปลี่ยนสถานะเป็นแบบนั้น',
+    'ถ้ากดยื่นใหม่แล้วขึ้นว่า "Your original case is already in the queue" แปลว่าระบบยังนับว่าเคสเดิมเปิดอยู่ ส่งซ้ำไม่ได้ ให้รอคำตอบ',
+    'ถ้าบัญชีกลับมาได้แล้ว ให้ใช้งานเบา ๆ 1–2 สัปดาห์ และอ่านเมนู "ป้องกันไม่ให้โดน"',
+    'ถ้าไม่มีขั้นตอนให้ทำ หรือทำแล้วยังโดนอยู่ ยื่นอุทธรณ์ใหม่ได้ แต่ต้องมี <b>ข้อมูลใหม่</b> เช่น สิ่งที่แก้ไขไปแล้ว หลักฐานว่าเป็นคนจริง หรือเหตุการณ์ที่ยังไม่เคยเล่า โดยใส่ในช่อง "เล่าเหตุการณ์ของคุณเอง" ตอนร่างคำอุทธรณ์',
+    'การส่งข้อความเดิมซ้ำแทบไม่ช่วยอะไร ให้เว้นระยะหลายวันระหว่างแต่ละครั้ง',
+    'ถ้าถูกปฏิเสธซ้ำ โอกาสปลดค่อนข้างต่ำ ถ้ายังล็อกอินได้ ให้ดาวน์โหลดข้อมูลบัญชีเก็บไว้ (Settings → Your account → Download an archive of your data) และอย่าสร้างบัญชีใหม่มาแทน เพราะนับเป็นการเลี่ยงแบน',
+  ],
+  locked: [
+    'ล็อกอินผ่านเว็บ x.com (ไม่ใช่แอป) แล้วทำตามขั้นตอนบนจอ เช่น ยืนยันเบอร์/อีเมล แก้ปริศนา หรือเปลี่ยนรหัสผ่าน',
+    'ปิด VPN ก่อน ถ้า SMS ไม่มา ให้รอ 24 ชม. แล้วลองใหม่ เพราะขอรหัสถี่เกินไปจะถูกพักนานขึ้น',
+    'ถ้าวนลูปหรือเบอร์เดิมใช้ไม่ได้แล้ว ให้ยื่นใน ' + APPEAL + ' หัวข้อ locked/limited พร้อมร่างคำอุทธรณ์',
+    'เมื่อกู้คืนได้แล้ว ให้เปลี่ยนรหัสผ่าน เปิด 2FA และตรวจ Apps and sessions',
+  ],
+  limited: [
+    'อ่านแจ้งเตือนในแอปว่าถูกจำกัดนานเท่าไร (มักไม่กี่ชั่วโมงถึง 7 วัน) และต้องลบโพสต์ไหน',
+    'ถ้า X ให้ลบโพสต์ จะกดลบเพื่อเริ่มนับเวลา หรือกดอุทธรณ์ถ้ามั่นใจว่าไม่ผิดก็ได้ แต่ให้เลือกอย่างใดอย่างหนึ่ง',
+    'ระหว่างรอ อย่าใช้งานหนัก ไม่ฟอล ไลก์ หรือรีพลายรัว ๆ',
+    'ถ้าครบกำหนดแล้วยังไม่ปลด ให้ยื่นใน ' + APPEAL,
+  ],
+  readonly: [
+    'ดูหน้าจอให้แน่ใจว่าเขียนว่า "ถาวร" (permanent) ไม่ใช่การจำกัดชั่วคราวที่มีเวลานับถอยหลัง ถ้าเป็นแบบชั่วคราว ให้เปลี่ยนสถานะเป็น "ถูกจำกัด"',
+    '<b>ห้ามสร้างบัญชีใหม่</b> หน้าจอของ X บอกไว้ชัดแล้ว ถ้าฝ่าฝืนจะถูกจับว่าเลี่ยงแบน',
+    'ถ้าหน้าจอมีปุ่มยื่นอุทธรณ์ ให้ยื่นจากปุ่มนั้น เพราะเชื่อมกับเคสของบัญชีโดยตรง ใช้ข้อความจากเมนู "ร่างคำอุทธรณ์" ถ้าเคยอุทธรณ์ไม่ผ่านมาแล้ว ต้องมีข้อมูลใหม่',
+    'ถ้ากดแล้วขึ้นว่า "Your original case is already in the queue" แปลว่าเคสเดิมยังเปิดอยู่ <b>ไม่ต้องส่งซ้ำ</b> เพราะกดซ้ำไม่ได้ช่วยให้เร็วขึ้น ให้รอคำตอบทางอีเมล (เช็คโฟลเดอร์ Spam ด้วย)',
+    'ระหว่างรอ บัญชียังเปิดดูได้ ให้ดาวน์โหลดข้อมูลเก็บไว้ (Settings → Your account → Download an archive of your data) และแจ้งคนสำคัญผ่านช่องทางอื่นนอก X',
+    'ตามตรง เคสนี้โอกาสปลดต่ำ โดยเฉพาะถ้าเคยอุทธรณ์ไม่ผ่านแล้ว ถ้าผลยังเหมือนเดิม บัญชีจะอ่านได้อย่างเดียวต่อไป',
+  ],
+  shadowban: [
+    'ไปที่เมนู "เช็คติดเงา" เพื่อตรวจว่าติดแบบไหน',
+    'หยุดพฤติกรรมเสี่ยง 48–72 ชม. แล้วเช็คซ้ำ ส่วนใหญ่จะหายเองภายในไม่กี่วันถึง 2 สัปดาห์',
+    'ทำ "ประเมินสาเหตุ" เพื่อดูว่าพฤติกรรมไหนทำให้ติดเงา',
+    'ถ้าเกิน 2 สัปดาห์ ค่อยติดต่อ X ผ่านเมนู "ร่างคำอุทธรณ์"',
+  ],
+  hacked: [
+    'ไปที่ x.com แล้วกด "ลืมรหัสผ่าน?" กู้ด้วยอีเมล เบอร์โทร หรือชื่อผู้ใช้ ให้ทำบนคอมพิวเตอร์และปิด VPN ก่อน',
+    'ถ้าอีเมลก็ถูกแฮกไปด้วย ให้กู้อีเมลกับผู้ให้บริการ (Gmail, Outlook ฯลฯ) ก่อน เพราะลิงก์รีเซ็ตรหัสผ่านของ X จะส่งไปที่อีเมลนั้น',
+    'ถ้าคนร้ายเปลี่ยนอีเมลในบัญชีไปแล้ว ให้ค้นหาอีเมลแจ้งเตือนจาก X ในกล่องจดหมายเดิม ซึ่งมักมีลิงก์ให้รักษาความปลอดภัยบัญชี',
+    'ถ้ากู้เองไม่ได้ ให้ทำตาม <a href="https://help.x.com/en/safety-and-security/twitter-account-hacked" target="_blank" rel="noopener">หน้าช่วยเหลือบัญชีถูกแฮกของ X</a> ซึ่งมีลิงก์ไปฟอร์ม "hacked or compromised" ส่งจากอีเมลที่เคยผูกกับบัญชี และร่างข้อความโดยเลือกแนวทาง "บัญชีถูกแฮก"',
+    'เมื่อกู้ได้แล้ว ให้เปลี่ยนรหัสผ่าน เปิด 2FA ออกจากระบบทุกอุปกรณ์ ถอนสิทธิ์ทุกแอปที่ Apps and sessions และลบโพสต์หรือ DM ที่คนร้ายทำไว้',
+    'ถ้าคนร้ายเคยใช้บัญชีทำผิดกฎจนถูกระงับ ให้เปลี่ยนสถานะเป็น "ถูกระงับ" แล้วอุทธรณ์ต่อ โดยเล่าว่าบัญชีถูกแฮกในช่องเล่าเหตุการณ์',
+    '<b>ระวังมิจฉาชีพที่ "รับกู้บัญชี"</b> ซึ่งมักทักมาทาง DM หรือคอมเมนต์ X ไม่ติดต่อผ่าน DM และไม่ขอรหัสผ่าน ให้ใช้ลิงก์ที่ขึ้นต้นด้วย help.x.com เท่านั้น',
+  ],
+  unsure: ['ดูหัวข้อ "ไม่แน่ใจว่าบัญชีเป็นอะไร?" ในเมนู "บัญชีของฉัน" แล้วแก้สถานะบัญชีให้ตรง'],
+};
+// common X messages → meaning, next step, status to switch to (null = no status change)
+const MSGS = [
+  ['Your account is suspended / บัญชีของคุณถูกระงับ', 'บัญชีถูกระงับ ต้องยื่นอุทธรณ์', 'suspended'],
+  ['ข้อมูลไม่เพียงพอที่จะเปลี่ยนคำตัดสิน / we have determined a violation did take place', 'อุทธรณ์ไม่ผ่าน ยื่นใหม่ได้เฉพาะเมื่อมีข้อมูลใหม่', 'rejected'],
+  ['เข้าสู่ระบบแล้วทำตามคำแนะนำบนหน้าจอ / log in and follow the on-screen instructions', 'ยังอาจแก้เองได้ ให้ล็อกอินบนคอมพิวเตอร์แล้วทำทุกขั้นจนจบ', null],
+  ['Your account is permanently in read-only mode / อ่านอย่างเดียวถาวร', 'ดูได้อย่างเดียวแบบถาวร โพสต์ไม่ได้', 'readonly'],
+  ['Your original case is already in the queue. Please wait to hear back from us on the original case.', 'เคสเดิมยังเปิดอยู่ ส่งซ้ำไม่ได้ ให้รอคำตอบทางอีเมล และไม่ต้องกดซ้ำ', null],
+  ['We\'ve temporarily limited some of your account features', 'ถูกจำกัดชั่วคราว รอให้ครบเวลา หรือลบโพสต์ตามที่ระบบบอก', 'limited'],
+  ['Caution: This account is temporarily restricted (คนอื่นเห็นคำเตือนนี้บนโปรไฟล์)', 'X พบกิจกรรมผิดปกติ ให้หยุดใช้งานหนักและทำตามขั้นตอนบนหน้าจอ', 'limited'],
+  ['Your account has been locked / Verify your identity', 'ถูกล็อก ต้องยืนยันเบอร์ อีเมล หรือแก้ปริศนาก่อน', 'locked'],
+];
+const RULES = 'https://help.x.com/en/rules-and-policies/x-rules';
+// en = policy name used in the email; fix = what the user did about it (admit tone)
+const CATS = {
+  spam:     {th:'สแปม / ปั่นระบบ', c:'var(--c-amber)', en:'Platform manipulation and spam', fix:'stopped all automated, bulk, and repetitive activity, and left any groups that exchange follows or engagement', todo:'ลบโพสต์แลกฟอล/เรียกยอด ออกจากกลุ่มแลกยอด หยุดฟอล/อันฟอลทีละมาก ๆ และเลิกใช้บอทหรือบริการปั๊มยอด'},
+  evasion:  {th:'หลายบัญชี / เลี่ยงแบน', c:'var(--c-purple)', en:'Ban evasion and multiple accounts', fix:'stopped using any other account to get around a restriction', todo:'หยุดใช้บัญชีสำรองที่สร้างมาแทนบัญชีที่โดน'},
+  identity: {th:'แอบอ้างตัวตน', c:'var(--c-pink)', en:'Misleading and deceptive identities', fix:'clearly labeled the account as a fan/parody account and removed any misleading profile details', todo:'ใส่คำว่า fan / parody / not affiliated ในชื่อและไบโอ'},
+  abuse:    {th:'ล่วงละเมิด / คุกคาม', c:'var(--c-red)', en:'Abuse and harassment', fix:'deleted the posts in question and will not target other users', todo:'ลบโพสต์ที่ด่า เหยียด หรือตามรังควาน และเลิกรุมคนใดคนหนึ่ง'},
+  hate:     {th:'แสดงความเกลียดชัง', c:'var(--c-red)', en:'Hateful conduct', fix:'deleted the posts in question', todo:'ลบโพสต์ที่โจมตีเชื้อชาติ ศาสนา เพศ หรือความพิการ'},
+  violence: {th:'ถ้อยคำรุนแรง / ขู่', c:'var(--c-red)', en:'Violent speech', fix:'deleted the posts in question and understand that even jokes about violence are not allowed', todo:'ลบโพสต์ที่ขู่หรือพูดถึงการทำร้าย แม้จะพิมพ์เล่น'},
+  media:    {th:'สื่อละเอียดอ่อนไม่ติดป้าย', c:'var(--c-pink)', en:'Sensitive media', fix:'turned on the sensitive media setting and removed sensitive images from my profile', todo:'เปิด Mark media as sensitive และเอาภาพ 18+ หรือภาพรุนแรงออกจากรูปโปรไฟล์และหน้าปก'},
+  copyright:{th:'ลิขสิทธิ์', c:'var(--c-blue)', en:'Copyright', fix:'removed content I did not have the rights to share', todo:'ลบคลิป เพลง หรือรูปที่ไม่ใช่ของเรา หรือขออนุญาตเจ้าของ', url:'https://help.x.com/en/rules-and-policies/copyright-policy'},
+  privacy:  {th:'ข้อมูลส่วนตัวผู้อื่น', c:'var(--c-teal)', en:'Private information', fix:'deleted all posts containing other people\'s private information', todo:'ลบโพสต์ที่มีเบอร์ ที่อยู่ เลขบัตร หรือรูปของคนอื่น'},
+  age:      {th:'อายุต่ำกว่าเกณฑ์', c:'var(--c-gray)', en:'Minimum age requirement', fix:'prepared proof of my age', todo:'ตรวจวันเกิดในบัญชี ถ้าใส่ผิด X จะขอเอกสารยืนยันอายุ'},
+  security: {th:'ถูกแฮก / ล็อกอินผิดปกติ', c:'var(--c-teal)', en:'Account security', fix:'secured my email account and changed my passwords', todo:'เปลี่ยนรหัสผ่านอีเมล เปิด 2FA และเลือกแนวทาง "บัญชีถูกแฮก" ตอนร่างคำอุทธรณ์'},
+  scam:     {th:'หลอกลวง / ของผิดกฎหมาย', c:'var(--c-amber)', en:'Financial scams and illegal goods', fix:'removed all posts promoting the services in question', todo:'ลบโพสต์ขายบัญชีหรือยอดฟอล ลิงก์พนัน และโพสต์แจกคริปโต'},
+};
+// index = answer key saved in localStorage; append only, never reorder
+const QUESTIONS = [
+  ['spam','ฟอล/อันฟอลรัว ๆ','ฟอลหรืออันฟอลหลายสิบถึงหลายร้อยคนในเวลาสั้น ๆ'],
+  ['spam','โพสต์ซ้ำ','โพสต์หรือรีพลายข้อความ/ลิงก์เดิมหลายครั้ง'],
+  ['spam','แท็กคนแปลกหน้า','แท็กหรือรีพลายหาคนที่ไม่รู้จักจำนวนมาก'],
+  ['spam','ปั่นแฮชแท็ก','ใส่แท็กเทรนด์ที่ไม่เกี่ยวกับโพสต์ หรือร่วมปั่นแท็ก'],
+  ['spam','ใช้บอท / แอปภายนอก','ใช้สคริปต์หรือแอปโพสต์/ฟอลอัตโนมัติ'],
+  ['spam','ซื้อยอด','ซื้อฟอล ไลก์ รีโพสต์ หรือใช้บริการปั๊มยอด'],
+  ['evasion','ใช้บัญชีใหม่แทนบัญชีที่โดน','สร้างบัญชีใหม่มาใช้แทนบัญชีที่เคยถูกระงับ'],
+  ['evasion','หลายบัญชีช่วยกันปั่น','ใช้หลายบัญชีโพสต์เนื้อหาเดียวกัน หรือปั่นยอดให้กัน'],
+  ['identity','ใช้ชื่อ/รูปคนอื่น','ใช้ชื่อหรือรูปของคนดัง แบรนด์ หรือคนอื่น โดยไม่ระบุว่าเป็นแฟนคลับหรือล้อเลียน'],
+  ['identity','เปลี่ยนโปรไฟล์ทั้งหมด','เปลี่ยนชื่อ รูป และไบโอพร้อมกันในครั้งเดียว'],
+  ['abuse','ด่า / รังควาน','ด่า ดูถูก ตามรังควาน หรือเข้าไปรุมทัวร์ลงใคร'],
+  ['hate','เหยียด','เหยียดเชื้อชาติ ศาสนา เพศ เพศสภาพ หรือความพิการ'],
+  ['violence','พิมพ์ขู่ / พูดถึงการทำร้าย','แม้จะพิมพ์เล่น เช่น "ฆ่าให้ตาย"'],
+  ['media','ภาพ 18+ ไม่ติดป้าย','โพสต์ภาพ 18+ หรือภาพรุนแรงโดยไม่ตั้งค่าเนื้อหาละเอียดอ่อน'],
+  ['media','โปรไฟล์มีภาพ 18+','รูปโปรไฟล์หรือหน้าปกเป็นภาพ 18+ หรือภาพรุนแรง'],
+  ['copyright','โพสต์งานของคนอื่น','คลิปหนัง ซีรีส์ เพลง ไลฟ์ หรือรูปวาดที่ไม่ได้รับอนุญาต'],
+  ['copyright','เคยโดนแจ้ง DMCA','เคยได้รับแจ้งว่าโพสต์ถูกลบเพราะละเมิดลิขสิทธิ์'],
+  ['privacy','โพสต์ข้อมูลของคนอื่น','เบอร์โทร ที่อยู่ เลขบัตร หรือรูปส่วนตัวของคนอื่น'],
+  ['age','อายุในบัญชีต่ำกว่า 13 ปี','วันเกิดที่ตั้งไว้ทำให้อายุต่ำกว่า 13 ปี แม้จะตั้งผิด'],
+  ['security','มีกิจกรรมที่ไม่ได้ทำเอง','เห็นโพสต์หรือการฟอลที่ไม่ได้ทำ หรือมีแจ้งเตือนล็อกอินแปลก ๆ'],
+  ['security','กรอกรหัสในเว็บอื่น','เคยกรอกรหัสผ่าน X ในเว็บเช็คคนส่อง ปั๊มฟอล ฯลฯ'],
+  ['scam','ขายบัญชี / พนัน / คริปโต','โพสต์ขายบัญชี ขายยอด ลิงก์พนัน หรือชวนลงทุน/แจกคริปโต'],
+  ['spam','โพสต์แลกฟอล / ฟอลกลับ','โพสต์ชวน "ฟอลกลับ 100%" "เมนต์รับฟอล" หรือเข้าร่วม follow train'],
+  ['spam','กลุ่มแลกยอด','อยู่ในกลุ่มหรือแชทที่นัดกันกดไลก์ รีโพสต์ รีพลาย หรือดูโพสต์ให้กัน'],
+  ['spam','โพสต์เรียกยอด','เช่น "ใครเห็นตอบ yes" "รีพลายคำนี้แล้วจะฟอลกลับ"'],
+  ['spam','DM ข้อความเดิมหลายคน','ส่ง DM ข้อความหรือลิงก์เดียวกันให้หลายคนหรือหลายกลุ่มซ้ำ ๆ'],
+];
+const QUIZ = [
+  {title:'X แจ้งเหตุผลมาไหม?', sub:'ดูในอีเมลจาก X หรือแจ้งเตือนในแอป ถ้าเขียนว่า "พฤติกรรมที่สร้างความเข้าใจผิด" ส่วนใหญ่ให้เลือก สแปม / ปั่นระบบ ถ้าไม่แน่ใจให้เลือก "ไม่ทราบ"', reason:true},
+  {title:'การโพสต์และการฟอล', sub:'ช่วงประมาณ 30 วันก่อนโดน เคยทำข้อไหนบ้าง?', cats:['spam'], qs:[0,1,2,3,4]},
+  {title:'การแลกฟอล แลกยอด และ DM', sub:'กลุ่มนี้คือสาเหตุที่เจอบ่อยในช่วงนี้ แม้จะเป็นบัญชีติ๊กฟ้าก็โดนได้', cats:['spam'], qs:[22,23,24,25,5]},
+  {title:'บัญชีและตัวตน', sub:'เลือกทุกข้อที่ตรงกับบัญชีนี้ ถ้าไม่มีข้อไหนตรง กดข้ามได้', cats:['evasion','identity']},
+  {title:'การตอบโต้กับคนอื่น', sub:'ตอบตามจริง ไม่มีใครเห็นคำตอบนอกจากคุณ', cats:['abuse','hate','violence']},
+  {title:'รูป คลิป และลิขสิทธิ์', sub:'เลือกทุกข้อที่เคยทำ', cats:['media','copyright']},
+  {title:'ข้อมูลส่วนตัวและอายุ', sub:'เลือกทุกข้อที่ตรง', cats:['privacy','age']},
+  {title:'ความปลอดภัยของบัญชี', sub:'ข้อนี้ช่วยดูว่าบัญชีอาจถูกแฮกหรือไม่', cats:['security']},
+  {title:'การขายและโปรโมต', sub:'เลือกทุกข้อที่เคยโพสต์', cats:['scam']},
+];
+// object order = sidebar menu order
+const TABS = {home:['หน้าหลัก','home'], acc:['บัญชีของฉัน','users'], steps:['ขั้นตอนแก้ไข','list'], shadow:['เช็คติดเงา','eyeoff'], quiz:['ประเมินสาเหตุ','check'], mail:['ร่างคำอุทธรณ์','mail'], prevent:['ป้องกันไม่ให้โดน','shield'], news:['ข่าวและลิงก์','bell']};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'xah.v1';
+let db = null;
+try { db = JSON.parse(localStorage.getItem(KEY)); } catch {}
+if (!db || !Array.isArray(db.accounts)) db = {accounts: [], current: null};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
+const blank = () => ({handle:'', status:'unsure', answers:{reason:'', q:{}, step:0}, form:{}, drafts:[]});
+let scratch = blank(); // used when no account is selected; not persisted
+const acc = () => db.accounts.find(a => a.id === db.current) || scratch;
+const normHandle = h => h.trim().replace(/^@/, '');
+const validHandle = h => /^\w{1,15}$/.test(h);
+let tab = 'home', stepView = null, toastT;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); };
+
+// in-page replacement for confirm(); resolves true only when the user presses the confirm button
+const ask = (title, msg, yes = 'ลบ', icon = 'trash') => new Promise(res => {
+  const d = $('#ask');
+  $('#askIco').innerHTML = ic(icon); $('#askTitle').textContent = title; $('#askMsg').textContent = msg; $('#askYes').textContent = yes;
+  d.returnValue = '';
+  d.addEventListener('close', () => res(d.returnValue === 'yes'), {once: true});
+  d.showModal();
+});
+
+function score(answers) {
+  const s = {};
+  QUESTIONS.forEach(([cat], i) => { if (answers.q[i]) s[cat] = (s[cat] || 0) + 1; });
+  if (answers.reason) s[answers.reason] = (s[answers.reason] || 0) + 3; // X's stated reason outweighs guesses
+  return Object.entries(s).sort((a, b) => b[1] - a[1]).map(([c]) => c);
+}
+
+// Thai mirrors of the English email parts, so the user understands what they send
+const STATUS_TH = {readonly:'ถูกจำกัดให้อ่านได้อย่างเดียวแบบถาวร', hacked:'ถูกคนอื่นยึดไป และฉันเข้าใช้งานไม่ได้แล้ว', suspended:'ถูกระงับ', rejected:'ถูกระงับ', locked:'ถูกล็อก และฉันยืนยันตัวตนให้เสร็จไม่ได้', limited:'ถูกจำกัดการใช้งานชั่วคราว', shadowban:'ถูกลดการมองเห็นในการค้นหาและการตอบกลับ', unsure:'ถูกจำกัดการใช้งาน'};
+const FIX_TH = {
+  spam:'หยุดกิจกรรมอัตโนมัติ กิจกรรมทีละมาก ๆ และกิจกรรมซ้ำ ๆ ทั้งหมด และออกจากกลุ่มแลกฟอลหรือแลกยอดแล้ว', evasion:'หยุดใช้บัญชีอื่นเพื่อเลี่ยงการจำกัด',
+  identity:'ระบุชัดเจนว่าเป็นบัญชีแฟนคลับหรือล้อเลียน และลบข้อมูลโปรไฟล์ที่ทำให้เข้าใจผิด', abuse:'ลบโพสต์ที่เป็นปัญหา และจะไม่โจมตีผู้ใช้คนอื่น',
+  hate:'ลบโพสต์ที่เป็นปัญหา', violence:'ลบโพสต์ที่เป็นปัญหา และเข้าใจว่าแม้แต่การพูดเล่นเรื่องความรุนแรงก็ไม่อนุญาต',
+  media:'เปิดการตั้งค่าเนื้อหาละเอียดอ่อน และเอาภาพละเอียดอ่อนออกจากโปรไฟล์', copyright:'ลบเนื้อหาที่ไม่มีสิทธิ์เผยแพร่',
+  privacy:'ลบโพสต์ทั้งหมดที่มีข้อมูลส่วนตัวของผู้อื่น', age:'เตรียมหลักฐานยืนยันอายุไว้', security:'รักษาความปลอดภัยอีเมลและเปลี่ยนรหัสผ่าน',
+  scam:'ลบโพสต์ทั้งหมดที่โปรโมตบริการดังกล่าว',
+};
+
+// th reads after "ฉันใช้บัญชีนี้เพื่อ", en after "I use this account for"
+const PURPOSES = {
+  personal: ['ใช้งานส่วนตัวและพูดคุยกับเพื่อน', 'personal use and talking with friends'],
+  fan:      ['ติดตามและแชร์ข่าวศิลปินที่ชอบ (แฟนคลับ)', 'following and sharing news about my favorite artists as a fan'],
+  news:     ['ติดตามข่าวสาร', 'following news and current events'],
+  shop:     ['โปรโมตร้านค้าออนไลน์ของฉัน', 'promoting my small online shop'],
+  creator:  ['ลงผลงานของตัวเอง เช่น รูปวาด รูปถ่าย คลิป', 'sharing my own creative work, such as art, photos, and videos'],
+  work:     ['งานและการติดต่อธุรกิจ', 'my work and business communication'],
+  game:     ['เล่นเกมและพูดคุยกับชุมชนเกม', 'gaming and connecting with gaming communities'],
+  other:    ['อื่น ๆ (เขียนเอง)', ''],
+};
+const purposeKeyOf = a => a.form.purposekey || (a.form.purpose?.trim() ? 'other' : 'personal');
+const purposeOf = a => {
+  const k = purposeKeyOf(a), own = a.form.purpose?.trim();
+  return k !== 'other' ? {en: PURPOSES[k][1], th: PURPOSES[k][0]} : {en: own || 'personal use', th: own ? ` "${own}"` : 'ใช้งานส่วนตัว'};
+};
+const toneOf = a => a.form.tone || (a.status === 'hacked' ? 'hacked' : 'mistake');
+
+function makeEmail(a) {
+  const f = {...a.form, tone: toneOf(a)}, cats = score(a.answers).filter(c => c !== 'security'), st = STATUS[a.status] || STATUS.unsure;
+  const h = a.handle ? '@' + a.handle : '@[your handle]';
+  const top = cats.slice(0, 2), fixes = cats.slice(0, 3);
+  const policies = top.length ? top.map(c => CATS[c].en).join(' and ') + (top.length > 1 ? ' policies' : ' policy') : '';
+  const policiesTh = top.map(c => 'นโยบาย' + CATS[c].th).join(' และ');
+  const {en: purpose, th: purposeTh} = purposeOf(a);
+  const details = f.details?.trim(), rejected = a.status === 'rejected';
+  const en = [], th = [];
+  const add = (e, t) => { en.push(e, ''); th.push(t, ''); };
+
+  add('Hello X Support Team,', 'เรียนทีมซัพพอร์ตของ X');
+  add(`My account ${h}${f.email ? ` (registered email: ${f.email})` : ''} has been ${st.en}.`,
+      `บัญชี ${h} ของฉัน${f.email ? ` (อีเมลที่ลงทะเบียน: ${f.email}) ` : ''}${STATUS_TH[a.status] || STATUS_TH.unsure}`);
+  if (rejected) add('I understand that my previous appeal was reviewed and denied. I am writing again because I have new information that I did not include before.',
+      'ฉันทราบว่าอุทธรณ์ครั้งก่อนได้รับการพิจารณาและถูกปฏิเสธแล้ว ที่เขียนมาอีกครั้งเพราะมีข้อมูลใหม่ที่ยังไม่เคยแจ้ง');
+  // the user's own words come first, so no two appeals read the same
+  add(`${rejected ? 'New information' : 'What happened'}: ${details || '[DESCRIBE YOUR SITUATION HERE]'}`,
+      `${rejected ? 'ข้อมูลใหม่' : 'สิ่งที่เกิดขึ้น'}: ${!details ? '[ยังไม่ได้เขียน]' : f.thai?.trim() ? `${f.thai.trim()} (จากที่คุณเล่าเป็นภาษาไทย ให้กดแปลกลับเพื่อเช็คว่าภาษาอังกฤษตรงกัน)` : `"${details}" (ข้อความที่คุณเขียนเอง)`}`);
+  if (f.tone === 'hacked') {
+    add('I believe my account was compromised. I noticed activity that I did not perform, such as unfamiliar posts, follows, or login alerts. I have since secured my email account and changed my passwords, and I am ready to verify my identity so I can regain control of the account.',
+        'ฉันเชื่อว่าบัญชีถูกแฮก เพราะพบกิจกรรมที่ฉันไม่ได้ทำเอง เช่น โพสต์ การฟอล หรือการแจ้งเตือนล็อกอินที่ไม่คุ้นเคย ตอนนี้ฉันรักษาความปลอดภัยของอีเมลและเปลี่ยนรหัสผ่านแล้ว และพร้อมยืนยันตัวตนเพื่อกู้บัญชีคืน');
+  } else if (f.tone === 'admit') {
+    add(`I have reviewed the X Rules, and I understand that some of my activity may have violated the ${policies || 'X Rules'}. This was not my intention, and I sincerely apologize.` +
+        (fixes.length ? ` I have since ${fixes.map(c => CATS[c].fix).join(', and ')}.` : '') +
+        ` I use this account for ${purpose}, and I will follow the X Rules carefully going forward.`,
+        `ฉันได้อ่านกฎของ X แล้ว และเข้าใจว่ากิจกรรมบางอย่างของฉันอาจละเมิด${policiesTh || 'กฎของ X'} ฉันไม่ได้ตั้งใจ และขออภัยอย่างจริงใจ` +
+        (fixes.length ? ` ตอนนี้ฉัน${fixes.map(c => FIX_TH[c]).join(' และ')}` : '') +
+        ` ฉันใช้บัญชีนี้เพื่อ${purposeTh} และจะปฏิบัติตามกฎของ X อย่างระมัดระวังต่อจากนี้`);
+  } else {
+    add(`I have carefully reviewed the X Rules${policies ? `, in particular the ${policies},` : ''} and I believe this action may have been taken in error. I use this account for ${purpose}, and I have not knowingly engaged in any behavior that violates the rules.`,
+        `ฉันได้อ่านกฎของ X อย่างละเอียดแล้ว${policiesTh ? ` โดยเฉพาะ${policiesTh}` : ''} และเชื่อว่าการดำเนินการนี้อาจเกิดจากความผิดพลาด ฉันใช้บัญชีนี้เพื่อ${purposeTh} และไม่ได้ตั้งใจทำสิ่งใดที่ผิดกฎ`);
+  }
+  add('I kindly ask you to review my account and restore full access. I am happy to provide any further information you need. Thank you for your time.',
+      'ขอให้ช่วยตรวจสอบบัญชีของฉันอีกครั้งและคืนสิทธิ์การใช้งาน หากต้องการข้อมูลเพิ่มเติม ยินดีให้ข้อมูลเสมอ ขอบคุณที่สละเวลา');
+  en.push('Best regards,', f.name?.trim() || h);
+  th.push('ขอแสดงความนับถือ', f.name?.trim() || h);
+  return {subject: `${st.subj} ${h}`, body: en.join('\n'), th: th.join('\n')};
+}
+
+// ---------- render ----------
+const pill = st => `<span class="pill" style="--c:${STATUS[st].c}">${STATUS[st].th}</span>`;
+const progress = a => { const s = a.answers.step || 0; return s >= QUIZ.length ? 'ประเมินเสร็จแล้ว' : s ? `ตอบแล้ว ${s}/${QUIZ.length} ข้อ` : 'ยังไม่ประเมิน'; };
+// one-line summary of everything tracked for an account
+function accChips(x) {
+  const list = STEPS[x.status], sd = x.steps?.[x.status] || {}, n = list.filter((_, i) => sd[i]).length;
+  const sb = Object.values(x.shadow?.checks || {}), pv = Object.values(x.prevent || {}).filter(Boolean).length;
+  const chip = (t, cls = '') => `<span class="chip ${cls}">${t}</span>`;
+  return `<span class="chips">${[
+    chip(progress(x), (x.answers.step || 0) >= QUIZ.length ? 'ok' : ''),
+    chip(`ขั้นตอน ${n}/${list.length}`, n === list.length ? 'ok' : ''),
+    chip(`${x.drafts.length} ร่าง`),
+    sb.includes('bad') ? chip('พบอาการติดเงา', 'bad') : sb.length ? chip('เช็คติดเงาแล้ว', 'ok') : '',
+    pv ? chip(`ป้องกัน ${pv}/${PV_SETUP.length}`, pv === PV_SETUP.length ? 'ok' : '') : '',
+  ].join('')}</span>`;
+}
+const statusOpts = sel => Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v.full}</option>`).join('');
+const fmtDate = t => new Date(t).toLocaleString('th-TH', {dateStyle:'medium', timeStyle:'short'});
+
+function renderAll() {
+  const a = acc();
+  $('#accPick').innerHTML = db.accounts.length
+    ? (db.current ? '' : '<option value="">— เลือกบัญชี —</option>') + db.accounts.map(x => `<option value="${x.id}" ${x.id === db.current ? 'selected' : ''}>@${esc(x.handle)}</option>`).join('')
+    : '<option value="">— ยังไม่มีบัญชี —</option>';
+  $('#whoStatus').innerHTML = a.handle ? pill(a.status) : '';
+  $('#promo').innerHTML = `${ic('shield')}<b>ยังไม่รู้ว่าโดนเพราะอะไร?</b><p>ทำแบบประเมิน ${QUIZ.length} ข้อ ใช้เวลาประมาณ 2 นาที</p><button class="btn" data-go="quiz">${(a.answers.step || 0) ? 'ทำต่อ' : 'เริ่มประเมิน'}</button>`;
+  renderHome(); renderNews(); renderPrevent(); renderAccounts(); renderSteps(); renderQuiz(); renderMail(); renderShadow(); renderCrumbs();
+}
+function renderCrumbs() {
+  const a = acc();
+  $('#crumbs').innerHTML = tab === 'home' ? `<b>${TABS.home[0]}</b>`
+    : ['หน้าหลัก', a.handle && '@' + esc(a.handle)].filter(Boolean).map(t => `<span>${t}</span><span>/</span>`).join('') + `<b>${TABS[tab][0]}</b>`;
+}
+// the single most useful thing to do next for an account, in the order a real case unfolds
+const APPEAL_ST = ['suspended', 'rejected', 'locked', 'limited', 'readonly', 'hacked'];
+function nextAction(x) {
+  const st = x.status, list = STEPS[st], sd = x.steps?.[st] || {}, q = x.answers.step || 0;
+  const todo = list.findIndex((_, i) => !sd[i]);
+  if (st === 'unsure') return {go: 'acc', t: 'ระบุอาการของบัญชีก่อน', d: 'ดูรายการ "ไม่แน่ใจว่าบัญชีเป็นอะไร?" แล้วเลือกอาการที่ตรง ระบบจะแนะนำขั้นตอนให้ตรงกับเคส', b: 'ระบุอาการ'};
+  if (st === 'hacked' && !sd[0]) return {go: 'steps', t: 'กู้บัญชีคืนก่อน', d: 'บัญชีที่ถูกแฮกต้องกู้รหัสผ่านและอีเมลก่อนทำอย่างอื่น', b: 'ดูขั้นตอนกู้บัญชี'};
+  if (st === 'shadowban' && !Object.keys(x.shadow?.checks || {}).length) return {go: 'shadow', t: 'เช็คว่าติดเงาแบบไหน', d: 'เช็ค 4 ข้อแล้วบันทึกผล ใช้เวลาประมาณ 5 นาที', b: 'เริ่มเช็ค'};
+  if (st !== 'hacked' && q < QUIZ.length) return {go: 'quiz', t: q ? `ทำแบบประเมินต่อ (ตอบแล้ว ${q}/${QUIZ.length})` : 'หาสาเหตุว่าผิดกฎข้อไหน', d: `ตอบคำถามสั้น ๆ ${QUIZ.length} ข้อ ผลจะใช้เขียนคำอุทธรณ์ให้ตรงจุด`, b: q ? 'ทำต่อ' : 'เริ่มประเมิน'};
+  if (APPEAL_ST.includes(st) && !x.drafts.length) return {go: 'mail', t: 'ร่างคำอุทธรณ์', d: 'ได้ข้อความภาษาอังกฤษพร้อมคำแปลไทย สำหรับวางในฟอร์มของ X', b: 'ร่างคำอุทธรณ์'};
+  if (todo >= 0) {
+    const plain = list[todo].replace(/<[^>]+>/g, '');
+    return {go: 'steps', t: `ทำขั้นตอนแก้ไขต่อ (${list.filter((_, i) => sd[i]).length}/${list.length})`, d: `ขั้นที่ ${todo + 1}: ${plain.length > 110 ? plain.slice(0, 110) + '…' : plain}`, b: 'ดูขั้นตอน'};
+  }
+  return {go: 'prevent', t: 'ป้องกันไม่ให้โดนซ้ำ', d: 'ทำเช็คลิสต์ตั้งค่าบัญชี และเลี่ยงพฤติกรรมเสี่ยงระหว่างรอผล', b: 'ดูเช็คลิสต์'};
+}
+function renderHero() {
+  const a = acc(), arrow = ic('right');
+  if (!db.accounts.length) return $('#homeHero').innerHTML = `
+    <div class="htext"><span class="eyebrow">เริ่มต้นที่นี่</span><h3>เพิ่มบัญชีที่มีปัญหา</h3>
+      <p class="muted">ใส่ชื่อผู้ใช้และอาการที่เจอ แล้วระบบจะพาไปทีละขั้น: เช็คอาการ → หาสาเหตุ → ร่างคำอุทธรณ์</p></div>
+    <button class="btn" data-go="acc">${ic('plus')} เพิ่มบัญชี</button>`;
+  if (a === scratch) return $('#homeHero').innerHTML = `
+    <div class="htext"><span class="eyebrow">ยังไม่ได้เลือกบัญชี</span><h3>เลือกบัญชีที่จะทำต่อ</h3>
+      <p class="muted">เลือกจากช่อง "กำลังดูบัญชี" ทางซ้าย หรือจากรายการบัญชีด้านล่าง</p></div>`;
+  const n = nextAction(a);
+  $('#homeHero').innerHTML = `
+    <div class="htext"><span class="eyebrow">ขั้นต่อไปของ <span class="h">@${esc(a.handle)}</span></span> ${pill(a.status)}
+      <h3>${n.t}</h3><p class="muted">${esc(n.d)}</p>${accChips(a)}</div>
+    <button class="btn" data-go="${n.go}">${n.b} ${arrow}</button>`;
+}
+function renderHome() {
+  renderHero();
+  $('#homeActions').innerHTML = [
+    ['acc','plus','เพิ่มบัญชีที่มีปัญหา','แยกสถานะ คำตอบ และร่างคำอุทธรณ์ของแต่ละบัญชี'],
+    ['shadow','eyeoff','เช็คติดเงา','ตรวจว่าโพสต์ถูกซ่อนจากการค้นหาหรือไม่'],
+    ['quiz','check','ประเมินสาเหตุ','ตอบคำถามสั้น ๆ เพื่อดูว่าน่าจะผิดกฎข้อไหน'],
+    ['mail','mail','ร่างคำอุทธรณ์','ร่างคำอุทธรณ์ภาษาอังกฤษจากผลประเมิน'],
+    ['prevent','shield','ป้องกันไม่ให้โดน','สิ่งที่ควรทำและห้ามทำ ทั้งก่อนและหลังได้บัญชีคืน'],
+    ['news','bell','ข่าวและลิงก์','ข่าวล่าสุด ทวิตที่มีประโยชน์ และลิงก์ของ X'],
+  ].map(([go, i, t, d]) => `<button class="action" data-go="${go}"><span class="t">${ic(i)}${t}</span><span class="muted">${d}</span></button>`).join('');
+
+  $('#homeAccs').innerHTML = db.accounts.length ? db.accounts.map(x => `
+    <div class="rowi" style="--c:${STATUS[x.status].c}">
+      <span class="ico">${ic('user')}</span>
+      <div class="main"><b>@${esc(x.handle)}</b>${accChips(x)}</div>
+      <div class="side">${pill(x.status)}<button class="btn sm ghost" data-pick="${x.id}" data-go="${nextAction(x).go}">ทำต่อ</button></div>
+    </div>`).join('')
+    : '<div class="empty">ยังไม่มีบัญชี เพิ่มได้จากปุ่มด้านบน</div>';
+
+  const recent = db.accounts.flatMap(x => x.drafts.map((d, i) => ({x, d, i}))).sort((p, q) => q.d.at - p.d.at).slice(0, 5);
+  $('#homeDrafts').innerHTML = recent.length ? recent.map(({x, d, i}) => `
+    <div class="rowi" style="--c:var(--c-purple)">
+      <span class="ico">${ic('file')}</span>
+      <div class="main"><b>${esc(d.subject || '(ไม่มีหัวเรื่อง)')}</b><span class="meta">@${esc(x.handle)}</span></div>
+      <div class="side"><span class="meta">${fmtDate(d.at)}</span><button class="btn sm ghost" data-open="${x.id}:${i}">เปิด</button></div>
+    </div>`).join('')
+    : '<div class="empty">ยังไม่มีร่างคำอุทธรณ์</div>';
+}
+// news.js is hand-edited, so treat every field as untrusted text
+const LEVELS = {confirmed: ['ยืนยันแล้ว', 'var(--c-teal)'], reported: ['มีรายงาน ยังไม่ยืนยัน', 'var(--c-amber)'], guide: ['ลิงก์มีประโยชน์', 'var(--c-blue)']};
+const safeUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? u : '';
+const NEWS_LIST = Array.isArray(window.NEWS)
+  ? window.NEWS.filter(n => n && typeof n.title === 'string' && n.title.trim()).sort((p, q) => String(q.date || '').localeCompare(String(p.date || '')))
+  : null;
+let newsLevel = '', newsQuery = '';
+const levelOf = n => LEVELS[n.level] && n.level !== 'guide' ? n.level : 'guide';
+// showing the destination host lets people spot a look-alike link before clicking
+const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
+function newsDate(n) {
+  const d = new Date(n.date), valid = !isNaN(d), age = valid ? (Date.now() - d) / 864e5 : 0;
+  return {label: valid ? d.toLocaleDateString('th-TH', {dateStyle: 'medium'}) : esc(n.date || ''), fresh: valid && age <= 7, old: age > 90};
+}
+function newsRow(n) {
+  const [label, c] = LEVELS[levelOf(n)], url = safeUrl(n.url), isX = /^https:\/\/(www\.)?(x|twitter)\.com\//i.test(url), dt = newsDate(n);
+  // whole card is the link, like the home action cards
+  const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : 'div';
+  return `<${tag} class="ncard" style="--c:${c}">
+    <div class="ntop"><span class="ico">${ic(isX ? 'post' : url ? 'link' : 'bell')}</span><span>${dt.fresh ? '<span class="pill new">ใหม่</span> ' : ''}<span class="pill">${label}</span></span></div>
+    <b>${esc(n.title)}</b>
+    ${n.note ? `<span class="nnote">${esc(n.note)}</span>` : ''}
+    <div class="nfoot"><span>${dt.label}${dt.old ? ' · เก่ากว่า 3 เดือน' : ''}${url ? ` · ${esc(hostOf(url))}` : ''}</span>${url ? `<span class="go">${isX ? 'เปิดโพสต์' : 'เปิดลิงก์'} ↗</span>` : ''}</div>
+  </${url ? 'a' : 'div'}>`;
+}
+function linkRow(n) {
+  const url = safeUrl(n.url);
+  const inner = `<span class="ico">${ic('link')}</span>
+    <div class="main" style="white-space:normal"><b style="white-space:normal">${esc(n.title)}</b>
+      <span class="meta">${n.note ? esc(n.note) + ' · ' : ''}<span class="host">${esc(hostOf(url) || 'ไม่มีลิงก์')}</span></span></div>
+    ${url ? '<span class="go">เปิด ↗</span>' : ''}`;
+  return url ? `<a class="rowi linkrow" style="--c:var(--c-blue)" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`
+    : `<div class="rowi" style="--c:var(--c-blue)">${inner}</div>`;
+}
+function renderNews() {
+  const broken = '<div class="empty">โหลดข่าวไม่ได้ (ถ้าคุณเป็นคนดูแลเว็บ ให้เช็คไฟล์ news.js ว่าพิมพ์ผิดตรงไหน)</div>';
+  $('#newsFilter').innerHTML = [['', 'ทั้งหมด'], ['confirmed', LEVELS.confirmed[0]], ['reported', LEVELS.reported[0]]]
+    .map(([k, t]) => `<button data-newslv="${k}" aria-pressed="${k === newsLevel}">${t}</button>`).join('');
+  if (!NEWS_LIST) { $('#newsList').innerHTML = broken; $('#linkList').innerHTML = ''; return; }
+  const q = newsQuery.trim().toLowerCase();
+  const hit = n => !q || `${n.title} ${n.note || ''}`.toLowerCase().includes(q);
+  const news = NEWS_LIST.filter(n => levelOf(n) !== 'guide' && hit(n) && (!newsLevel || levelOf(n) === newsLevel));
+  const links = NEWS_LIST.filter(n => levelOf(n) === 'guide' && hit(n));
+  $('#newsList').innerHTML = news.map(newsRow).join('') || `<div class="empty">${q ? `ไม่พบข่าวที่ตรงกับ "${esc(newsQuery)}"` : 'ไม่มีข่าวในหมวดนี้'}</div>`;
+  $('#linkList').innerHTML = links.map(linkRow).join('') || `<div class="empty">${q ? `ไม่พบลิงก์ที่ตรงกับ "${esc(newsQuery)}"` : 'ยังไม่มีลิงก์'}</div>`;
+}
+function renderAccounts() {
+  $('#accList').innerHTML = db.accounts.length ? db.accounts.map(x => `
+    <div class="rowi" style="--c:${STATUS[x.status].c}">
+      <span class="ico">${ic('user')}</span>
+      <div class="main"><b>@${esc(x.handle)}</b>${accChips(x)}</div>
+      <div class="side">
+        <select data-status="${x.id}" aria-label="สถานะของ @${esc(x.handle)}" class="stsel">${statusOpts(x.status)}</select>
+        ${x.id === db.current ? '<span class="slot current">กำลังดู</span>' : `<button class="btn sm slot" data-pick="${x.id}">เลือก</button>`}
+        <button class="iconbtn" data-del="${x.id}" aria-label="ลบ @${esc(x.handle)}" title="ลบบัญชี">${ic('trash')}</button>
+      </div>
+    </div>`).join('') : `<div class="empty benefits">
+      <b>ยังไม่มีบัญชี</b>
+      <span>เพิ่มบัญชีด้านบนแล้วคุณจะ:</span>
+      <ul>
+        <li>${ic('check')}ทำแบบประเมินว่าน่าจะผิดกฎข้อไหน</li>
+        <li>${ic('mail')}ได้ข้อความอุทธรณ์ภาษาอังกฤษ พร้อมคำแปลไทย</li>
+        <li>${ic('file')}เก็บร่างและสถานะแยกกัน ถ้ามีหลายบัญชี</li>
+      </ul>
+    </div>`;
+  const chosen = $('#newStatus').value;
+  $('#identify').innerHTML = Object.entries(STATUS).filter(([, v]) => v.how).map(([k, v]) =>
+    `<button class="idrow" data-pickst="${k}" aria-pressed="${k === chosen}" style="--c:${v.c}"><span class="main">${v.how}</span>${pill(k)}</button>`).join('');
+}
+// a step that names another menu in quotes gets a button that goes there
+const MENU_GO = {'ประเมินสาเหตุ': 'quiz', 'ร่างคำอุทธรณ์': 'mail', 'เช็คติดเงา': 'shadow', 'ป้องกันไม่ให้โดน': 'prevent', 'บัญชีของฉัน': 'acc'};
+const MENU_RE = new RegExp(`"(${Object.keys(MENU_GO).join('|')})"`);
+function renderSteps() {
+  const a = acc(), st = stepView || a.status, list = STEPS[st];
+  // shortcut: progress is keyed by step index, so editing a STEPS list can shift old ticks; fine while lists stay short
+  const done = a.steps?.[st] || {}, n = list.filter((_, i) => done[i]).length, own = a !== scratch;
+  $('#stepSeg').innerHTML = Object.entries(STATUS).map(([k, v]) => `<button data-stepst="${k}" aria-pressed="${k === st}">${v.th}</button>`).join('');
+  $('#stepTitle').textContent = STATUS[st].full;
+  $('#stepProg').textContent = own ? (n === list.length ? 'ทำครบแล้ว' : `ทำแล้ว ${n}/${list.length}`) : '';
+  $('#stepProg').style.setProperty('--c', n === list.length ? 'var(--c-teal)' : 'var(--c-amber)');
+  $('#stepProg').hidden = !own;
+  $('#stepNote').innerHTML = own && st !== a.status
+    ? `กำลังดูขั้นตอนของ "${STATUS[st].th}" แต่สถานะของ @${esc(a.handle)} คือ "${STATUS[a.status].th}" · <button class="linkbtn inline" data-setst="${st}">เปลี่ยนสถานะเป็น "${STATUS[st].th}"</button>`
+    : '';
+  $('#stepBody').innerHTML = list.map((s, i) => {
+    const go = s.match(MENU_RE);
+    return `<li class="${done[i] ? 'done' : ''}">
+      <div class="stxt">${s}${go ? `<div><button class="btn sm ghost" data-go="${MENU_GO[go[1]]}">ไปที่ ${go[1]} ${ic('right')}</button></div>` : ''}</div>
+      ${own ? `<label class="stdone"><input type="checkbox" data-stepdone="${i}" ${done[i] ? 'checked' : ''}>ทำแล้ว</label>` : ''}
+    </li>`;
+  }).join('');
+}
+const tile = (attr, on, t, d, c) => `<button class="tile" ${attr} aria-pressed="${on}" style="--c:${c || 'var(--c-gray)'}"><i class="dot"></i><span class="tt"><b>${esc(t)}</b><span class="d">${esc(d)}</span></span></button>`;
+const stepQs = st => QUESTIONS.map((q, i) => i).filter(i => st.qs ? st.qs.includes(i) : st.cats.includes(QUESTIONS[i][0]));
+function renderQuiz() {
+  const a = acc(), s = Math.min(a.answers.step || 0, QUIZ.length);
+  if (s === QUIZ.length) return renderResult(a);
+  const st = QUIZ[s], ids = st.reason ? [] : stepQs(st), picked = ids.filter(i => a.answers.q[i]).length;
+  const tiles = st.reason
+    ? [tile('data-reason=""', !a.answers.reason, 'ไม่ได้แจ้ง / ไม่ทราบ', 'ประเมินจากพฤติกรรมแทน'),
+       ...Object.entries(CATS).map(([k, v]) => tile(`data-reason="${k}"`, a.answers.reason === k, v.th, v.en, v.c))]
+    : ids.map(i => tile(`data-q="${i}"`, !!a.answers.q[i], QUESTIONS[i][1], QUESTIONS[i][2], CATS[QUESTIONS[i][0]].c));
+  // no separate "skip": Next with nothing ticked already means "none of these"
+  const next = s === QUIZ.length - 1 ? 'ดูผลประเมิน' : !st.reason && !picked ? 'ไม่มีข้อไหนตรง' : 'ถัดไป';
+  $('#quizBody').innerHTML = `
+    ${a === scratch ? `<p class="note" style="--c:var(--c-amber);text-align:left;margin:0 0 18px">ยังไม่ได้เลือกบัญชี คำตอบจะหายเมื่อปิดหน้านี้ · <button class="linkbtn inline" data-go="acc">เพิ่มบัญชีก่อน</button></p>` : ''}
+    <div class="bar"><i style="width:${(s + 1) / QUIZ.length * 100}%"></i></div>
+    <p class="eyebrow">คำถาม ${s + 1} / ${QUIZ.length}</p>
+    <h2 class="qtitle">${st.title}</h2>
+    <p class="muted" style="margin:0">${st.sub}</p>
+    <span class="qhint">${st.reason ? 'เลือก 1 ข้อ' : picked ? `เลือกแล้ว ${picked} ข้อ · เลือกได้หลายข้อ` : 'เลือกได้หลายข้อ'}</span>
+    <div class="tiles${st.reason ? ' single compact' : ''}">${tiles.join('')}</div>
+    <div class="qnav">
+      <button class="btn plain" data-qstep="-1" ${s ? '' : 'disabled'}>${ic('left')} ก่อนหน้า</button>
+      <button class="btn next" data-qstep="1">${next} ${ic('right')}</button>
+    </div>
+    ${a === scratch ? '' : '<button class="linkbtn" data-later data-go="home">บันทึกไว้ แล้วกลับมาทำต่อทีหลัง</button>'}`;
+}
+function renderResult(a) {
+  const cats = score(a.answers);
+  const tone = cats[0] === 'security' ? 'บัญชีถูกแฮก' : cats.length ? 'ยอมรับว่าพลาด (ถ้าทำจริง) หรือ เชื่อว่าระบบเข้าใจผิด' : 'เชื่อว่าระบบเข้าใจผิด';
+  const picks = c => QUESTIONS.filter((q, i) => q[0] === c && a.answers.q[i]).map(q => q[1]);
+  $('#quizBody').innerHTML = `
+    <div class="bar"><i style="width:100%"></i></div>
+    <p class="eyebrow">ผลประเมิน${a.handle ? ` · <span class="h">@${esc(a.handle)}</span>` : ''}</p>
+    <h2 class="qtitle">${cats.length ? `น่าจะเข้าข่าย ${cats.length} หมวด` : 'ยังไม่พบจุดเสี่ยงชัดเจน'}</h2>
+    <p class="muted">${cats.length ? 'เรียงจากน่าจะเป็นมากไปน้อย ผลนี้มาจากคำตอบของคุณเอง ไม่ใช่คำตัดสินของ X' : 'อาจเป็นการตรวจจับผิดพลาดของระบบอัตโนมัติ (false positive) หรือมีบางข้อที่ยังไม่ได้ติ๊ก'}</p>
+    ${cats.length ? `<div class="list result">${cats.map(c => `
+      <div class="rowi" style="--c:${CATS[c].c}">
+        <span class="ico">${ic('shield')}</span>
+        <div class="main" style="white-space:normal">
+          <b style="white-space:normal">${esc(CATS[c].th)} ${a.answers.reason === c ? '<span class="pill" style="--c:var(--accent)">X แจ้งเหตุผลนี้</span>' : ''}</b>
+          ${picks(c).length ? `<span class="why">จากที่คุณเลือก: ${esc(picks(c).join(', '))}</span>` : ''}
+          <span class="meta">ควรทำ: ${esc(CATS[c].todo)}</span>
+        </div>
+        <a class="btn sm ghost" href="${CATS[c].url || RULES}" target="_blank" rel="noopener">อ่านกฎ ↗</a>
+      </div>`).join('')}</div>` : ''}
+    <div class="card nextsteps">
+      <h3>ขั้นต่อไป</h3>
+      <ol class="timeline">
+        <li>${cats.length ? 'จัดการตาม "ควรทำ" ของแต่ละหมวดด้านบนให้ครบก่อนยื่นอุทธรณ์' : 'ตรวจโพสต์และกิจกรรมล่าสุดอีกครั้ง ถ้าไม่พบอะไรผิดจริง ค่อยยื่นอุทธรณ์'}</li>
+        <li>ร่างข้อความอุทธรณ์ แนวทางที่แนะนำคือ <b>${tone}</b></li>
+        <li>ดู <button class="linkbtn inline" data-go="steps">ขั้นตอนแก้ไข</button> ของสถานะ "${STATUS[a.status].th}" ว่าต้องยื่นที่ไหนและรอนานแค่ไหน</li>
+      </ol>
+    </div>
+    <div class="qnav">
+      <button class="btn plain" data-qreset="edit">${ic('left')} แก้คำตอบ</button>
+      <button class="btn next" data-go="mail">ไปร่างคำอุทธรณ์ ${ic('right')}</button>
+    </div>
+    <button class="linkbtn" data-qreset="clear" style="color:var(--muted)">ล้างคำตอบแล้วเริ่มใหม่</button>`;
+}
+function renderMail() {
+  const a = acc();
+  for (const k of ['email', 'name', 'purpose', 'details', 'thai']) $('#f' + k[0].toUpperCase() + k.slice(1)).value = a.form[k] || '';
+  $('#fPurposeKey').value = purposeKeyOf(a);
+  renderTranslateLinks();
+  $('#fTone').value = toneOf(a);
+  const cats = score(a.answers);
+  renderFormFields(); renderToneNote();
+  $('#mailBasis').textContent = (a.status === 'rejected' ? 'สถานะ "อุทธรณ์ไม่ผ่าน": ช่องเล่าเหตุการณ์ต้องเป็นข้อมูลใหม่ที่ยังไม่เคยแจ้ง ถ้าเป็นข้อมูลเดิมแทบไม่มีโอกาส · ' : '') + (cats.length ? `อ้างอิงผลประเมิน: ${cats.slice(0, 3).map(c => CATS[c].th).join(', ')}` : 'ยังไม่มีผลประเมิน ระบบจะเขียนแบบกว้าง ๆ (ทำแบบประเมินก่อนจะได้ข้อความที่ตรงกว่า)');
+  $('#drafts').innerHTML = a.drafts.length ? a.drafts.map((d, i) => `
+    <div class="rowi" style="--c:var(--c-purple)">
+      <span class="ico">${ic('file')}</span>
+      <div class="main"><b>${esc(d.subject || '(ไม่มีหัวเรื่อง)')}</b><span class="meta">${fmtDate(d.at)}</span></div>
+      <div class="side"><button class="btn sm slot" data-load="${i}">เปิด</button><button class="iconbtn" data-dd="${i}" aria-label="ลบร่างนี้" title="ลบร่าง">${ic('trash')}</button></div>
+    </div>`).join('') : `<div class="empty">${a === scratch ? 'เลือกหรือเพิ่มบัญชีก่อนจึงจะบันทึกร่างได้' : 'ยังไม่มีร่าง'}</div>`;
+}
+function renderFormFields() {
+  const a = acc();
+  $('#formFields').innerHTML = [['Username', a.handle && '@' + a.handle], ['Email', a.form.email], ['Full name', a.form.name]].map(([k, v]) => `
+    <div class="ff"><span>${k}</span><code>${v ? esc(v) : '<span class="muted">ยังไม่ได้กรอก</span>'}</code>${v ? `<button class="btn sm ghost" data-copy="${esc(v)}">คัดลอก</button>` : ''}</div>`).join('');
+}
+function renderToneNote() {
+  const a = acc(), tone = toneOf(a), risky = score(a.answers).some(c => c !== 'security');
+  const [c, msg] = tone === 'admit' ? ['var(--c-amber)', 'แนวนี้คือการยอมรับกับ X ว่าทำผิดกฎจริง ควรเลือกเมื่อทำจริงเท่านั้น']
+    : tone === 'hacked' ? ['var(--c-teal)', 'ก่อนส่ง ให้กู้รหัสผ่านผ่านหน้า "ลืมรหัสผ่าน" ของ X และเปลี่ยนรหัสอีเมลก่อน']
+    : risky ? ['var(--c-red)', 'ผลประเมินพบจุดที่น่าจะผิดกฎ ถ้าคุณทำจริง การบอกว่าไม่ได้ทำมักไม่ผ่าน และทำให้คำอุทธรณ์ครั้งต่อไปน่าเชื่อน้อยลง'] : ['', ''];
+  $('#toneNote').style.setProperty('--c', c); $('#toneNote').textContent = msg;
+}
+// plain links to Google Translate: free, no API key, text leaves the page only when the user clicks
+const gtUrl = (sl, tl, text) => `https://translate.google.com/?sl=${sl}&tl=${tl}&op=translate&text=${encodeURIComponent(text)}`;
+function renderTranslateLinks() {
+  const a = acc(), f = a.form;
+  $('#purposeOther').hidden = purposeKeyOf(a) !== 'other';
+  // only offer translation while the custom purpose still contains Thai
+  const purposeThai = /[฀-๿]/.test(f.purpose || '') ? f.purpose : '';
+  for (const [id, sl, tl, text] of [['#trTo', 'th', 'en', f.thai], ['#trBack', 'en', 'th', f.details], ['#trPurpose', 'th', 'en', purposeThai]]) {
+    const t = (text || '').trim();
+    $(id).href = t ? gtUrl(sl, tl, t) : '#';
+    $(id).setAttribute('aria-disabled', !t);
+  }
+}
+function renderCharCount() { $('#charCount').textContent = $('#mailOut').value ? `· ${$('#mailOut').value.length} ตัวอักษร` : ''; }
+async function copyText(text, fallbackEl) {
+  try { await navigator.clipboard.writeText(text); toast('คัดลอกแล้ว'); }
+  catch { fallbackEl?.select(); toast('คัดลอกอัตโนมัติไม่ได้ ให้กด Ctrl+C เอง'); }
+}
+// one-time settings (checkable, saved per account); keys are stored, so append only
+const PV_SETUP = [
+  ['phone', 'ผูกเบอร์โทรที่ยังใช้งานได้', 'Settings and privacy → Your account → Account information → Phone'],
+  ['email', 'ผูกอีเมลที่ยังเข้าได้', 'Settings and privacy → Your account → Account information → Email · ถ้าโดนล็อก ลิงก์กู้บัญชีจะส่งไปที่นี่'],
+  ['2fa', 'เปิด 2FA (ยืนยันตัวตนสองชั้น)', 'Settings and privacy → Security and account access → Security → Two-factor authentication'],
+  ['backup', 'จดรหัสสำรอง (Backup code) ของ 2FA เก็บไว้', 'ถ้าเปลี่ยนเครื่องหรือเบอร์ จะยังเข้าบัญชีได้'],
+  ['pass', 'ใช้รหัสผ่านที่ไม่ซ้ำกับเว็บอื่น', 'ถ้าเคยกรอกรหัสในเว็บเช็คคนส่องหรือปั๊มฟอล ให้เปลี่ยนทันที'],
+  ['apps', 'ถอนสิทธิ์แอปภายนอกที่ไม่ใช้', 'Settings and privacy → Security and account access → Apps and sessions'],
+  ['profile', 'กรอกรูปโปรไฟล์และไบโอให้ครบ', 'บัญชีที่ไม่มีรูปและไบโอ ถูกมองว่าเป็นบอทได้ง่ายกว่า'],
+  ['media', 'ตั้งค่าเนื้อหาละเอียดอ่อน (ถ้าโพสต์ภาพ 18+ หรือภาพรุนแรง)', 'Settings and privacy → Privacy and safety → Your posts → Mark media you post as sensitive · ไม่เคยโพสต์ให้ติ๊กผ่านได้เลย'],
+  ['cleanup', 'ลบโพสต์แลกฟอล/เรียกยอด และออกจากกลุ่มแลกยอด', 'ค่อย ๆ ทำทีละน้อย อย่าลบหรืออันฟอลทีละมาก ๆ ในครั้งเดียว'],
+];
+const PV_DO = [
+  ['กระจายกิจกรรมตลอดวัน', 'ไลก์ รีพลาย และฟอล เป็นช่วง ๆ ไม่ทำรวดเดียว'],
+  ['โพสต์เนื้อหาที่ทำเอง', 'เขียนตอบแต่ละคนด้วยคำของตัวเอง ไม่ใช้ข้อความสำเร็จรูป'],
+  ['ใส่แฮชแท็กเท่าที่เกี่ยวกับโพสต์', 'ประมาณ 1–2 แท็กพอ'],
+  ['บัญชีใหม่หรือเพิ่งได้คืน ใช้งานเบา ๆ ก่อน', 'ช่วง 2–4 สัปดาห์แรก แล้วค่อยเพิ่มขึ้นทีละนิด'],
+  ['อัปเดตเบอร์และอีเมลทันทีที่เปลี่ยน', 'ถ้าโดนล็อกแล้วเบอร์เก่าใช้ไม่ได้ จะกู้ยากมาก'],
+];
+const PV_DONT = [
+  ['ฟอล/อันฟอลรัว ๆ', 'X มีเพดานประมาณ 400 ฟอลต่อวัน แต่ไม่ควรเข้าใกล้ บัญชีทั่วไปควรน้อยกว่านั้นมาก'],
+  ['โพสต์แลกฟอล หรือโพสต์เรียกยอด', 'เช่น "ฟอลกลับ 100%" "ตอบ yes แล้วจะฟอลกลับ"'],
+  ['เข้ากลุ่มแลกไลก์ แลกรีโพสต์', 'X ห้ามการนัดกันแลก engagement ทุกรูปแบบ'],
+  ['ส่ง DM หรือรีพลายข้อความเดิมให้หลายคน', 'รวมถึงโพสต์ลิงก์เดิมซ้ำ ๆ'],
+  ['ใช้บอท แอปปั๊มยอด หรือซื้อยอด', 'หลายแอปขโมยบัญชีด้วย'],
+  ['เปิด VPN ที่เปลี่ยนประเทศบ่อย ๆ', 'ทำให้ระบบมองว่าล็อกอินผิดปกติ'],
+  ['คุกคาม เหยียด หรือโพสต์ข้อมูลส่วนตัวของคนอื่น', 'แม้จะพิมพ์เล่นก็นับ'],
+  ['สร้างบัญชีใหม่มาแทนบัญชีที่โดน', 'นับเป็นการเลี่ยงแบน'],
+];
+function renderPrevent() {
+  const a = acc(), done = a.prevent || {}, n = PV_SETUP.filter(([k]) => done[k]).length, all = n === PV_SETUP.length;
+  $('#pvScore').textContent = all ? 'ครบแล้ว' : `ทำแล้ว ${n}/${PV_SETUP.length}`;
+  $('#pvScore').style.setProperty('--c', all ? 'var(--c-teal)' : 'var(--c-amber)');
+  $('#pvBar').style.width = `${n / PV_SETUP.length * 100}%`;
+  $('#pvBar').style.background = all ? 'var(--c-teal)' : '';
+  $('#pvList').innerHTML = PV_SETUP.map(([k, t, m]) =>
+    `<label class="pvitem"><input type="checkbox" data-pv="${k}" ${done[k] ? 'checked' : ''}><span><b>${t}</b><span class="meta">${m}</span></span></label>`).join('');
+  const li = ([t, m]) => `<li><span><b>${t}</b><span class="meta">${m}</span></span></li>`;
+  $('#pvDo').innerHTML = PV_DO.map(li).join('');
+  $('#pvDont').innerHTML = PV_DONT.map(li).join('');
+}
+
+// each check: what to open, what a healthy account looks like there
+const SB_CHECKS = [
+  {k: 'search', t: 'ค้นหาโพสต์ไม่เจอ (Search ban)', how: 'กดปุ่มเพื่อค้นหาโพสต์ของบัญชีนี้ในแท็บล่าสุด (Latest)', ok: 'เห็นโพสต์ล่าสุดของบัญชีขึ้นในผลค้นหา',
+    url: h => `https://x.com/search?q=${encodeURIComponent('from:' + h)}&f=live`, btn: h => `ค้นหา from:${h}`},
+  {k: 'suggest', t: 'ชื่อไม่ขึ้นตอนพิมพ์ค้นหา (Search suggestion ban)', how: 'เปิดหน้าค้นหา แล้วพิมพ์ชื่อผู้ใช้ลงในช่องค้นหา โดยยังไม่ต้องกด Enter', ok: 'บัญชีนี้ขึ้นในรายการที่เด้งลงมาใต้ช่องค้นหา',
+    url: () => 'https://x.com/explore', btn: () => 'เปิดหน้าค้นหา'},
+  {k: 'reply', t: 'รีพลายถูกซ่อน (Reply deboosting)', how: 'เปิดหน้ารีพลายของบัญชี เลือกรีพลายล่าสุด แล้วกดเข้าไปที่โพสต์ต้นทาง', ok: 'รีพลายอยู่ในรายการตามปกติ ไม่ได้ถูกซ่อนไว้ใต้ "Show more replies" หรือ "Show probable spam"',
+    url: h => `https://x.com/${h}/with_replies`, btn: () => 'เปิดหน้ารีพลาย'},
+  {k: 'profile', t: 'โปรไฟล์มีคำเตือน (Sensitive / restricted)', how: 'เปิดหน้าโปรไฟล์ของบัญชี', ok: 'เข้าโปรไฟล์ได้ทันที ไม่มีคำเตือน เช่น "This profile may include potentially sensitive content" หรือ "temporarily restricted"',
+    url: h => `https://x.com/${h}`, btn: () => 'เปิดโปรไฟล์'},
+];
+const SB_RECOVER = [
+  'หยุดพฤติกรรมที่ดูเหมือนบอทอย่างน้อย 48–72 ชม. เช่น ติดแฮชแท็กรัว ๆ รีพลายข้อความซ้ำ หรือฟอล/อันฟอลทีละมาก ๆ',
+  'ลบโพสต์สแปม ลิงก์ที่โพสต์ซ้ำ และโพสต์ที่ติดแท็กเทรนด์ไม่ตรงเนื้อหา',
+  'ยืนยันอีเมลและเบอร์โทร และกรอกรูปโปรไฟล์กับไบโอให้ครบ',
+  'ถอนสิทธิ์แอปภายนอกที่ไม่รู้จัก ที่ Settings → Security and account access → Apps and sessions',
+  'ถ้าโพสต์ภาพ 18+ ให้เปิดตัวเลือก Mark media as sensitive และเอาภาพแบบนั้นออกจากรูปโปรไฟล์/หน้าปก',
+  'ผ่านไป 2 สัปดาห์แล้วยังไม่หาย ค่อยร่างคำอุทธรณ์ส่งให้ X',
+];
+function renderShadow() {
+  if (!$('#sbHandle').value) $('#sbHandle').value = acc().handle;
+  const a = acc(), h = normHandle($('#sbHandle').value), okH = validHandle(h);
+  const res = a.shadow?.checks || {};
+  $('#sbExtra').innerHTML = okH
+    ? `อยากได้ความเห็นที่สองด้วย ลองใช้ <a href="https://shadowban.yuzurisa.com/${h}" target="_blank" rel="noopener">ตัวเช็คอัตโนมัติของบุคคลที่สาม ↗</a> ได้ แต่อาจคลาดเคลื่อนหรือใช้ไม่ได้บางช่วง`
+    : 'พิมพ์ชื่อผู้ใช้ (ตัวอักษรอังกฤษ ตัวเลข และ _ ไม่เกิน 15 ตัว) เพื่อสร้างลิงก์สำหรับเช็ค';
+  $('#sbChecks').innerHTML = SB_CHECKS.map((c, i) => {
+    const v = res[c.k];
+    return `<div class="card sbcheck ${v || ''}">
+      <span class="num" aria-hidden="true">${v === 'ok' ? '✓' : v === 'bad' ? '!' : i + 1}</span>
+      <div class="body">
+        <h3>${c.t}</h3>
+        <p>${c.how}</p>
+        <p class="okline"><b>ถ้าปกติ:</b> ${c.ok}</p>
+        <div class="sbrow">
+          <a class="btn sm ghost" target="_blank" rel="noopener" href="${okH ? c.url(h) : '#'}" aria-disabled="${!okH}">${esc(okH ? c.btn(h) : c.btn('ชื่อผู้ใช้'))} ↗</a>
+          <div class="seg2" role="group" aria-label="ผลของข้อ ${i + 1}">
+            <button data-sb="${c.k}" data-v="ok" aria-pressed="${v === 'ok'}">ปกติ</button>
+            <button data-sb="${c.k}" data-v="bad" aria-pressed="${v === 'bad'}">ผิดปกติ</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const bad = SB_CHECKS.filter(c => res[c.k] === 'bad'), done = SB_CHECKS.filter(c => res[c.k]).length;
+  $('#sbMismatch').textContent = a !== scratch && okH && h.toLowerCase() !== a.handle.toLowerCase()
+    ? `กำลังเช็ค @${h} แต่ผลจะถูกบันทึกไว้ในบัญชี @${a.handle} ที่เลือกอยู่ ถ้าจะเช็คบัญชีอื่น ให้เลือกบัญชีนั้นทางซ้ายก่อน` : '';
+  $('#sbBar').style.width = `${done / SB_CHECKS.length * 100}%`;
+  $('#sbBar').style.background = bad.length ? 'var(--c-red)' : done === SB_CHECKS.length ? 'var(--c-teal)' : '';
+  $('#sbCount').textContent = `เช็คแล้ว ${done}/${SB_CHECKS.length} ข้อ${bad.length ? ` · พบอาการ ${bad.length} ข้อ` : ''}`;
+
+  const when = a.shadow?.at ? `บันทึกผลล่าสุด ${fmtDate(a.shadow.at)}` : '';
+  const days = a.shadow?.at ? Math.floor((Date.now() - a.shadow.at) / 864e5) : 0;
+  const reset = done ? `<button class="linkbtn inline" data-sbreset>เริ่มเช็ครอบใหม่</button> <span class="muted">(ผลรอบนี้จะเก็บไว้ในประวัติ)</span>` : '';
+  const setSt = a !== scratch && a.status !== 'shadowban' ? `<button class="btn sm" data-setst="shadowban">ตั้งสถานะ @${esc(a.handle)} เป็น "ติดเงา"</button>` : '';
+  const due = bad.length && days >= 3 ? `<p class="note" style="--c:var(--c-teal);margin:0 0 12px"><b>ผ่านมา ${days} วันแล้ว ถึงเวลาเช็คซ้ำ</b> กด "เริ่มเช็ครอบใหม่" ด้านล่าง แล้วเช็คทั้ง 4 ข้ออีกครั้ง เพื่อดูว่าอาการหายหรือยัง</p>` : '';
+  $('#sbSummary').innerHTML = (!done
+    ? `<h3>ผลการเช็ค</h3><p class="muted" style="margin:0">ยังไม่ได้บันทึกผล กด "ปกติ" หรือ "ผิดปกติ" ในแต่ละข้อหลังจากเช็คแล้ว</p>`
+    : bad.length
+    ? `<h3 style="color:var(--c-red)">พบอาการ ${bad.length} ข้อ: ${bad.map(c => c.t.split(' (')[0]).join(', ')}</h3>
+       ${due}
+       <p class="muted" style="margin:0 0 12px">ส่วนใหญ่หายเองภายในไม่กี่วันถึง 2 สัปดาห์ ถ้าหยุดพฤติกรรมที่เป็นสาเหตุ ให้เช็คซ้ำอีกครั้งหลัง 48–72 ชม.</p>
+       ${setSt}
+       <h4 class="subh">วิธีฟื้นจากติดเงา</h4>
+       <ol class="timeline" style="margin-top:10px">${SB_RECOVER.map(s => `<li>${s}</li>`).join('')}</ol>
+       <p style="margin:0"><span class="muted">${when} ·</span> ${reset}</p>`
+    : done < SB_CHECKS.length
+    ? `<h3>ยังไม่พบอาการ (เช็คแล้ว ${done}/${SB_CHECKS.length} ข้อ)</h3><p class="muted" style="margin:0">เช็คข้อที่เหลือให้ครบ เพื่อให้แน่ใจ</p>`
+    : `<h3 style="color:var(--c-teal)">ไม่พบอาการติดเงา</h3>
+       <p class="muted" style="margin:0 0 8px">ถ้ายอดการมองเห็นลดลงจริง อาจเป็นเพราะอัลกอริทึมหรือช่วงเวลาที่โพสต์ ไม่ใช่การติดเงา</p>
+       <p style="margin:0"><span class="muted">${when} ·</span> ${reset}</p>`) + sbHistory(a);
+}
+// earlier rounds, newest first, so a recheck shows whether things improved
+function sbHistory(a) {
+  const hist = a.shadow?.history || [];
+  if (!hist.length) return '';
+  const mark = v => v === 'ok' ? '✓' : v === 'bad' ? '!' : '–';
+  return `<h4 class="subh">ประวัติการเช็ค</h4>
+    <p class="muted" style="margin:0 0 6px">จุดเรียงตามข้อ 1–4: ค้นหาโพสต์ · ชื่อตอนพิมพ์ค้นหา · รีพลาย · โปรไฟล์</p>
+    ${hist.map(r => {
+      const n = SB_CHECKS.filter(c => r.checks[c.k] === 'bad').length;
+      return `<div class="sbh"><span class="meta">${fmtDate(r.at)}</span>
+        <span class="sbdots">${SB_CHECKS.map(c => `<span class="sbdot ${r.checks[c.k] || ''}" title="${c.t}">${mark(r.checks[c.k])}</span>`).join('')}</span>
+        <span class="${n ? 'bad' : 'okt'}">${n ? `พบ ${n} ข้อ` : 'ไม่พบอาการ'}</span></div>`;
+    }).join('')}`;
+}
+
+// ---------- events ----------
+function show(t) {
+  tab = TABS[t] ? t : 'home';
+  document.querySelectorAll('#nav button').forEach(b => b.dataset.go === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== tab);
+  try { localStorage.setItem(KEY + '.tab', tab); } catch {}
+  renderCrumbs();
+  scrollTo(0, 0);
+}
+// the output panel is page state, not account state: clear it so one account's appeal never shows under another
+function setOutput(subject = '', body = '', th = '') {
+  $('#mailSubject').value = subject; $('#mailOut').value = body;
+  $('#mailTh').textContent = th; th ? $('#mailTh').dataset.has = '1' : delete $('#mailTh').dataset.has;
+  $('#thStale').hidden = true; $('#mailMsg').textContent = '';
+  $('#outEmpty').hidden = !!body; $('#outWrap').hidden = !body;
+  renderCharCount();
+}
+function pick(id) { const changed = (id || null) !== db.current; db.current = id || null; stepView = null; $('#sbHandle').value = ''; save(); if (changed) setOutput(); renderAll(); }
+
+$('#logo').innerHTML = ic('shield');
+$('#addIco').outerHTML = ic('plus');
+$('#outEmptyIco').innerHTML = ic('mail');
+$('#nav').innerHTML = Object.entries(TABS).map(([k, [t, i]]) => `<button data-go="${k}">${ic(i)}<span>${t}</span></button>`).join('');
+$('#newStatus').innerHTML = statusOpts('suspended');
+$('#msgList').innerHTML = MSGS.map(([quote, meaning, st]) => `
+  <div class="rowi" style="--c:${st ? STATUS[st].c : 'var(--c-gray)'};padding:12px 0">
+    <div class="main" style="white-space:normal"><b style="white-space:normal">"${esc(quote)}"</b><span class="meta">${esc(meaning)}</span></div>
+    ${st ? `<button class="btn sm ghost" data-setst="${st}">ตั้งเป็น "${STATUS[st].th}"</button>` : ''}
+  </div>`).join('');
+
+// ---------- backup ----------
+// an imported file is untrusted: keep only known shapes so renderers never index STATUS/CATS with junk
+const plainObj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+const str = s => typeof s === 'string' ? s : '';
+const own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k); // "__proto__"/"constructor" are truthy on every object
+function sanitizeAccounts(list) {
+  if (!Array.isArray(list)) throw new Error('no accounts');
+  return list.filter(x => x && validHandle(str(x.handle))).map(x => {
+    const ans = plainObj(x.answers), f = plainObj(x.form), b = blank();
+    const form = {};
+    for (const k of ['email', 'name', 'purpose', 'details', 'thai']) if (str(f[k])) form[k] = str(f[k]);
+    if (['mistake', 'admit', 'hacked'].includes(f.tone)) form.tone = f.tone;
+    if (own(PURPOSES, f.purposekey)) form.purposekey = f.purposekey;
+    const q = {};
+    for (const [k, v] of Object.entries(plainObj(ans.q))) if (/^\d+$/.test(k) && QUESTIONS[k] && v === true) q[k] = true;
+    return {
+      ...b,
+      handle: x.handle,
+      status: own(STATUS, x.status) ? x.status : 'unsure',
+      answers: {reason: own(CATS, ans.reason) ? ans.reason : '', q, step: Math.min(Math.max(+ans.step || 0, 0), QUIZ.length)},
+      form,
+      drafts: (Array.isArray(x.drafts) ? x.drafts : []).filter(d => d && str(d.body))
+        .map(d => ({subject: str(d.subject), body: d.body, th: str(d.th), at: +d.at || Date.now()})),
+      steps: plainObj(x.steps), prevent: plainObj(x.prevent),
+      shadow: {checks: plainObj(x.shadow?.checks), at: +x.shadow?.at || 0,
+        history: (Array.isArray(x.shadow?.history) ? x.shadow.history : []).slice(0, 10).map(r => ({at: +r?.at || 0, checks: plainObj(r?.checks)}))},
+    };
+  });
+}
+$('#exportBtn').onclick = () => {
+  if (!db.accounts.length) return toast('ยังไม่มีข้อมูลให้สำรอง');
+  const file = new Blob([JSON.stringify({app: 'x-appeal-helper', version: 1, exported: new Date().toISOString(), accounts: db.accounts}, null, 2)], {type: 'application/json'});
+  const link = Object.assign(document.createElement('a'), {href: URL.createObjectURL(file), download: `x-appeal-backup-${new Date().toISOString().slice(0, 10)}.json`});
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  toast('ดาวน์โหลดไฟล์สำรองแล้ว');
+};
+$('#importBtn').onclick = () => $('#importFile').click();
+$('#importFile').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  let incoming;
+  try { incoming = sanitizeAccounts(JSON.parse(await file.text()).accounts); }
+  catch { return toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของเว็บนี้ หรือไฟล์เสีย'); }
+  if (!incoming.length) return toast('ไม่พบบัญชีในไฟล์นี้');
+  const same = incoming.filter(x => db.accounts.some(y => y.handle.toLowerCase() === x.handle.toLowerCase())).length;
+  const ok = await ask(`นำเข้า ${incoming.length} บัญชี?`, same ? `มี ${same} บัญชีที่ชื่อซ้ำกับในเครื่องนี้ ข้อมูลของบัญชีเหล่านั้นจะถูกแทนที่ด้วยข้อมูลในไฟล์` : 'บัญชีในไฟล์จะถูกเพิ่มเข้ามา ข้อมูลเดิมในเครื่องยังอยู่ครบ', 'นำเข้า', 'file');
+  if (!ok) return;
+  for (const x of incoming) {
+    const old = db.accounts.find(y => y.handle.toLowerCase() === x.handle.toLowerCase());
+    if (old) Object.assign(old, x, {id: old.id}); else db.accounts.push({...x, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6)});
+  }
+  pick(db.current && db.accounts.some(y => y.id === db.current) ? db.current : db.accounts[0].id);
+  toast(`นำเข้า ${incoming.length} บัญชีแล้ว`);
+};
+$('#wipeBtn').onclick = async () => {
+  const ok = await ask('ลบข้อมูลทั้งหมด?', 'ทุกบัญชี คำตอบ และร่างคำอุทธรณ์ในเบราว์เซอร์นี้จะหายถาวร ถ้ายังต้องใช้ ให้ดาวน์โหลดไฟล์สำรองก่อน', 'ลบทั้งหมด');
+  if (!ok) return;
+  db = {accounts: [], current: null}; scratch = blank();
+  try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '.tab'); } catch {}
+  setOutput(); pick(null); toast('ลบข้อมูลทั้งหมดแล้ว');
+};
+
+$('#addAcc').onclick = () => {
+  const h = normHandle($('#newHandle').value);
+  if (!validHandle(h)) return $('#accErr').textContent = 'ชื่อผู้ใช้ต้องเป็นตัวอักษรอังกฤษ ตัวเลข หรือ _ ไม่เกิน 15 ตัว';
+  if (db.accounts.some(a => a.handle.toLowerCase() === h.toLowerCase())) return $('#accErr').textContent = 'มีบัญชีนี้อยู่แล้ว';
+  // carry over quiz answers made before any account existed
+  const a = {...(acc() === scratch ? scratch : blank()), id: Date.now().toString(36), handle: h, status: $('#newStatus').value};
+  db.accounts.push(a); scratch = blank();
+  $('#newHandle').value = ''; $('#accErr').textContent = '';
+  pick(a.id); toast(`เพิ่ม @${h} แล้ว`);
+};
+$('#newHandle').addEventListener('keydown', e => e.key === 'Enter' && $('#addAcc').click());
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('button[data-go],button[data-pick],[data-del],[data-load],[data-dd],[data-open],[data-reason],[data-q],[data-qstep],[data-qreset],[data-stepst],[data-copy],[data-setst],[data-newslv],[data-pickst],[data-sb],[data-sbreset]');
+  if (!el) return;
+  const d = el.dataset, a = acc();
+  if ('reason' in d) { a.answers.reason = d.reason; save(); return renderQuiz(); }
+  if ('q' in d) { a.answers.q[d.q] = !a.answers.q[d.q]; save(); return renderQuiz(); }
+  if (d.qstep) { a.answers.step = Math.max(0, (a.answers.step || 0) + +d.qstep); save(); renderAll(); return scrollTo(0, 0); }
+  if (d.qreset) {
+    if (d.qreset === 'clear') return ask('ล้างคำตอบทั้งหมด?', 'คำตอบแบบประเมินของบัญชีนี้จะหายทั้งหมด ต้องเริ่มทำใหม่ตั้งแต่ข้อแรก', 'ล้างคำตอบ').then(ok => {
+      if (!ok) return;
+      a.answers = {reason:'', q:{}, step:0}; save(); renderAll();
+    });
+    a.answers.step = 0; save(); return renderAll();
+  }
+  if (d.stepst) { stepView = d.stepst; return renderSteps(); }
+  if (d.copy) return copyText(d.copy);
+  if ('newslv' in d) { newsLevel = d.newslv; return renderNews(); }
+  if (d.sb) {
+    const s = a.shadow ||= {checks: {}, at: 0, history: []};
+    s.checks[d.sb] = s.checks[d.sb] === d.v ? undefined : d.v; // pressing the active choice clears it
+    s.at = Date.now(); save(); return renderShadow();
+  }
+  if ('sbreset' in d) {
+    const prev = a.shadow || {}, hist = prev.history || [];
+    if (Object.values(prev.checks || {}).some(Boolean)) hist.unshift({at: prev.at, checks: prev.checks});
+    a.shadow = {checks: {}, at: 0, history: hist.slice(0, 10)};
+    save(); renderShadow(); scrollTo({top: 0, behavior: 'smooth'});
+    return toast('เก็บผลรอบก่อนไว้ในประวัติแล้ว เริ่มเช็คข้อ 1 ได้เลย');
+  }
+  if (d.pickst) {
+    $('#newStatus').value = d.pickst; renderAccounts();
+    $('#newHandle').scrollIntoView({block: 'center', behavior: 'smooth'});
+    $('#newHandle').focus({preventScroll: true});
+    return toast(`เลือก "${STATUS[d.pickst].th}" แล้ว กรอกชื่อผู้ใช้แล้วกดเพิ่มบัญชีได้เลย`);
+  }
+  if (d.setst) {
+    if (a === scratch) { stepView = d.setst; renderSteps(); return toast('ยังไม่ได้เลือกบัญชี จึงแสดงแค่ขั้นตอนให้ดู'); }
+    a.status = d.setst; stepView = null; save(); renderAll(); scrollTo(0, 0);
+    return toast(`ตั้งสถานะ @${a.handle} เป็น "${STATUS[d.setst].th}" แล้ว`);
+  }
+  if (d.pick) pick(d.pick);
+  if ('later' in d) toast('บันทึกคำตอบแล้ว กลับมาทำต่อได้ทุกเมื่อ');
+  if (d.go) show(d.go);
+  if (d.del) {
+    const x = db.accounts.find(y => y.id === d.del);
+    ask(`ลบ @${x.handle}?`, x.drafts.length ? `คำตอบแบบประเมินและร่างคำอุทธรณ์ ${x.drafts.length} ฉบับของบัญชีนี้จะหายด้วย และกู้คืนไม่ได้` : 'คำตอบแบบประเมินของบัญชีนี้จะหายด้วย และกู้คืนไม่ได้', 'ลบบัญชี').then(ok => {
+      if (!ok) return;
+      db.accounts = db.accounts.filter(y => y.id !== d.del);
+      pick(db.current === d.del ? db.accounts[0]?.id : db.current);
+      toast(`ลบ @${x.handle} แล้ว`);
+    });
+  }
+  if (d.open) { const [id, i] = d.open.split(':'); pick(id); loadDraft(+i); show('mail'); }
+  if (d.load) loadDraft(+d.load);
+  if (d.dd) ask('ลบร่างคำอุทธรณ์นี้?', a.drafts[+d.dd]?.subject || '', 'ลบร่าง').then(ok => {
+    if (!ok) return;
+    a.drafts.splice(+d.dd, 1); save(); renderAll(); toast('ลบร่างแล้ว');
+  });
+});
+function loadDraft(i) {
+  const x = acc().drafts[i]; if (!x) return;
+  setOutput(x.subject, x.body, x.th);
+  if (!x.th) $('#mailTh').textContent = 'ร่างนี้บันทึกไว้ก่อนมีระบบคำแปล กด "สร้างข้อความ" ใหม่เพื่อดูคำแปล';
+  $('#mailMsg').textContent = 'เปิดร่างแล้ว';
+  $('#outCard').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.status) { db.accounts.find(x => x.id === t.dataset.status).status = t.value; save(); renderAll(); }
+  if (t.id === 'accPick') pick(t.value);
+  if (t.id === 'newStatus') renderAccounts();
+  if (t.dataset.stepdone) { const a = acc(), st = stepView || a.status; ((a.steps ||= {})[st] ||= {})[t.dataset.stepdone] = t.checked; save(); renderSteps(); }
+  if (t.dataset.pv) { const a = acc(); (a.prevent ||= {})[t.dataset.pv] = t.checked; save(); renderPrevent(); }
+});
+$('#fPurposeKey').innerHTML = Object.entries(PURPOSES).map(([k, [th]]) => `<option value="${k}">${th}</option>`).join('');
+for (const id of ['fEmail', 'fName', 'fPurpose', 'fPurposeKey', 'fTone', 'fDetails', 'fThai'])
+  $('#' + id).addEventListener('input', e => { acc().form[id.slice(1).toLowerCase()] = e.target.value; save(); renderFormFields(); renderToneNote(); renderTranslateLinks(); });
+$('#sbHandle').addEventListener('input', renderShadow);
+$('#newsSearch').addEventListener('input', e => { newsQuery = e.target.value; renderNews(); });
+$('#mailOut').addEventListener('input', () => { renderCharCount(); $('#thStale').hidden = !$('#mailTh').dataset.has; });
+
+// shortcut: only blocks Thai script and very short text; cannot judge English quality
+function appealInputError(f) {
+  const det = (f.details || '').trim();
+  const thai = /[฀-๿]/;
+  if (!det && (f.thai || '').trim()) return 'เล่าเป็นภาษาไทยแล้ว ขั้นต่อไปให้กดปุ่ม "แปลเป็นภาษาอังกฤษด้วย Google" แล้ววางคำแปลในขั้นที่ 2';
+  if (det.length < 30) return 'เล่าเหตุการณ์ของคุณเองอย่างน้อย 1–2 ประโยค (30 ตัวอักษรขึ้นไป) จะเริ่มจากภาษาไทยในขั้นที่ 1 ก็ได้';
+  if (thai.test(det)) return 'กล่องขั้นที่ 2 ยังมีภาษาไทยอยู่ ให้วางเฉพาะคำแปลภาษาอังกฤษ';
+  if (purposeKeyOf({form: f}) === 'other' && thai.test(f.purpose || '')) return 'ช่อง "ใช้บัญชีนี้ทำอะไร" ยังเป็นภาษาไทย ให้กดปุ่มแปล แล้ววางคำแปลภาษาอังกฤษแทน หรือเลือกจากรายการแทนก็ได้';
+  if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) return 'รูปแบบอีเมลไม่ถูกต้อง';
+  return '';
+}
+$('#gen').onclick = () => {
+  const a = acc(), err = appealInputError(a.form);
+  $('#genErr').textContent = err;
+  if (err) return (a.form.details?.trim() || !a.form.thai?.trim() ? $('#fDetails') : $('#trTo')).focus();
+  const write = () => {
+    const m = makeEmail(a);
+    setOutput(m.subject, m.body, m.th);
+    $('#mailMsg').textContent = 'อ่านคำแปลไทยให้เข้าใจ และแก้ให้ตรงกับความจริงทุกครั้งก่อนส่ง';
+    // on a single-column layout the result appears far below the button
+    if (matchMedia('(max-width:900px)').matches) $('#outCard').scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+  // regenerating would silently wipe the user's own edits
+  if (!$('#thStale').hidden) return ask('สร้างข้อความใหม่?', 'ข้อความภาษาอังกฤษที่คุณแก้เองจะถูกแทนที่ด้วยข้อความใหม่', 'สร้างใหม่', 'mail').then(ok => ok && write());
+  write();
+};
+$('#copy').onclick = () => {
+  if (!$('#mailOut').value.trim()) return $('#mailMsg').textContent = 'ยังไม่มีเนื้อหา';
+  copyText($('#mailOut').value, $('#mailOut'));
+};
+$('#saveDraft').onclick = () => {
+  if (acc() === scratch) return $('#mailMsg').textContent = 'เพิ่มหรือเลือกบัญชีในเมนู "บัญชีของฉัน" ก่อน จึงจะบันทึกร่างได้';
+  if (!$('#mailOut').value.trim()) return $('#mailMsg').textContent = 'ยังไม่มีเนื้อหา';
+  acc().drafts.unshift({subject: $('#mailSubject').value, body: $('#mailOut').value, th: $('#thStale').hidden && $('#mailTh').dataset.has ? $('#mailTh').textContent : '', at: Date.now()});
+  save(); renderAll(); toast('บันทึกร่างแล้ว');
+};
+
+// bump this whenever rules, links or the "situation" card change
+const UPDATED = '2026-12-01';
+{
+  const days = (Date.now() - new Date(UPDATED)) / 864e5;
+  const text = `ข้อมูลอัปเดตล่าสุด ${new Date(UPDATED).toLocaleDateString('th-TH', {dateStyle: 'long'})}` +
+    (days > 90 ? ' · ข้อมูลนี้เก่ากว่า 3 เดือนแล้ว กฎหรือขั้นตอนของ X อาจเปลี่ยนไป ควรตรวจสอบกับ help.x.com อีกครั้ง' : '');
+  document.querySelectorAll('[data-updated]').forEach(el => el.textContent = text);
+}
+
+renderAll();
+let startTab = 'home';
+try { startTab = localStorage.getItem(KEY + '.tab') || 'home'; } catch {}
+show(startTab);
+
+// self-check: open the page with #test and look at the console
+if (location.hash === '#test') {
+  const t = blank(); t.handle = 'demo'; t.status = 'suspended';
+  t.answers = {reason: 'copyright', q: {0: true, 1: true}};
+  console.assert(score(t.answers).join() === 'copyright,spam', 'reason should outrank 2 answers');
+  t.form = {tone: 'admit'};
+  const m = makeEmail(t);
+  console.assert(m.subject.includes('@demo') && m.body.includes('Copyright') && m.body.includes('apologize'), 'admit email', m);
+  t.form = {tone: 'mistake'}; t.answers = {reason: '', q: {}};
+  console.assert(makeEmail(t).body.includes('in error') && !makeEmail(t).body.includes('in particular'), 'mistake email, no cats');
+  t.status = 'rejected';
+  console.assert(makeEmail(t).body.includes('denied') && makeEmail(t).body.includes('New information:'), 'rejected email asks for new info');
+  console.assert(makeEmail(t).th.includes('ถูกปฏิเสธ'), 'thai translation follows status');
+  console.assert(appealInputError({details: 'สั้น'}) && appealInputError({details: 'ฉันโดนระงับหลังจากโพสต์แลกฟอลไปหลายครั้งในสัปดาห์ที่แล้ว'}) && !appealInputError({details: 'I followed about 200 accounts in one evening.'}), 'appeal input validation');
+  console.assert(Object.keys(STATUS).every(k => STEPS[k]), 'every status has steps');
+  const asked = QUIZ.flatMap(s => s.reason ? [] : QUESTIONS.map((q, i) => i).filter(i => s.qs ? s.qs.includes(i) : s.cats.includes(QUESTIONS[i][0]) && !QUIZ.some(o => o.qs?.includes(i))));
+  console.assert(asked.length === QUESTIONS.length && new Set(asked).size === QUESTIONS.length, 'every question is asked exactly once', asked);
+  console.assert(QUIZ.flatMap(s => s.cats || []).sort().join() === Object.keys(CATS).sort().join(), 'every category is asked in the quiz');
+  const imp = sanitizeAccounts([{handle: 'ok_1', status: '__proto__', answers: {reason: 'constructor', q: {constructor: true}}}, {handle: '<b>'}]);
+  console.assert(imp.length === 1 && imp[0].status === 'unsure' && !imp[0].answers.reason && !Object.keys(imp[0].answers.q).length, 'import drops prototype keys and bad handles', imp);
+  console.log('self-check done');
+}
+</script>
+</body>
+</html>
