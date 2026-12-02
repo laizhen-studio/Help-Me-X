@@ -211,6 +211,11 @@ ul.plain{padding-left:20px;margin:0}ul.plain li{margin:6px 0}
 .dolist.do li::before{content:"✓";background:color-mix(in srgb,var(--c-teal) 16%,transparent);color:var(--c-teal)}
 .dolist.dont li::before{content:"✕";background:color-mix(in srgb,var(--c-red) 14%,transparent);color:var(--c-red)}
 .dolist .meta{display:block;font-size:.84rem;color:var(--muted)}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px}
+.contact .ctext{flex:1;min-width:240px}
+.contact h3{margin:0 0 4px}
+.cnote{margin-top:10px;font-size:.86rem;color:var(--muted)}
+a.sheetrow{text-decoration:none}
 .cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .cta .muted{display:block}
 .sbprog{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.86rem;color:var(--muted)}
@@ -302,6 +307,9 @@ dialog.sheet h3:focus{outline:none}
   .hero{flex-direction:column;align-items:stretch;gap:14px}
   .hero .htext{min-width:0}
   .hero .btn{justify-content:center}
+  .contact{flex-direction:column;align-items:stretch;gap:14px}
+  .contact .ctext{min-width:0}
+  .contact .btn{justify-content:center}
   .two,.fields,.addrow{grid-template-columns:1fr}
   .addrow .btn{margin-top:14px}
   .qnav .next{min-width:0}
@@ -346,6 +354,17 @@ dialog.sheet h3:focus{outline:none}
   <div class="list" id="homeDrafts"></div>
   <h3 class="section-h">เมนูทั้งหมด</h3>
   <div class="actions" id="homeActions" style="margin-top:0"></div>
+  <div class="card contact">
+    <div class="ctext">
+      <h3>ติดต่อเรา</h3>
+      <p class="muted" style="margin:0">เว็บมีปัญหา หรืออยากถามเรื่องการแก้ปัญหาบัญชี X ทักมาที่บัญชี X ของเราได้โดยตรง</p>
+      <ul class="plain cnote">
+        <li><b>เราไม่ขอรหัสผ่าน รหัส 2FA หรือเงินจากคุณ</b> และไม่ทักไปหาก่อน ถ้ามีบัญชีที่ชื่อคล้ายกันทักไปเสนอ "กู้บัญชี" นั่นไม่ใช่เรา</li>
+        <li>ถ้าบัญชีของคุณถูกระงับหรือทักไม่ได้ ให้ใช้บัญชีเพื่อนทักมา <b>อย่าสร้างบัญชีใหม่</b> เพราะนับเป็นการเลี่ยงแบน</li>
+      </ul>
+    </div>
+    <a class="btn" data-contact target="_blank" rel="noopener"></a>
+  </div>
 </section>
 
 <section id="news" hidden>
@@ -543,7 +562,7 @@ dialog.sheet h3:focus{outline:none}
   </div>
 </section>
 
-<footer >เว็บนี้ไม่ใช่บริการของ X Corp. และข้อมูลทั้งหมดเก็บในเบราว์เซอร์ของคุณเท่านั้น  สร้างโดย คุณ XZH01EN· <span data-updated></span></footer>
+<footer >เว็บนี้ไม่ใช่บริการของ X Corp. และข้อมูลทั้งหมดเก็บในเบราว์เซอร์ของคุณเท่านั้น<span id="statsNote" hidden> (เรานับแค่จำนวนผู้เข้าชมแบบไม่ระบุตัวตน)</span> · สร้างและดูแลโดย <a data-contact target="_blank" rel="noopener"></a> (ติดต่อได้ทาง X) · <span data-updated></span></footer>
 </main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="เมนูหลัก"></nav>
@@ -1248,6 +1267,9 @@ function sbHistory(a) {
 }
 
 // ---------- events ----------
+// the one official contact; change it here and every contact link follows
+const CONTACT_X = 'XZH01EN', CONTACT_URL = `https://x.com/${CONTACT_X}`;
+document.querySelectorAll('[data-contact]').forEach(a => { a.href = CONTACT_URL; a.textContent = `@${CONTACT_X}${a.classList.contains('btn') ? ' ↗' : ''}`; });
 // mobile bottom bar: the four steps of a case, everything else under "เพิ่มเติม"
 const TABBAR = {home: 'หน้าหลัก', steps: 'ขั้นตอน', quiz: 'ประเมิน', mail: 'อุทธรณ์'};
 const TAB_DESC = {home: 'ขั้นต่อไปและภาพรวม', acc: 'เพิ่ม เลือก และสำรองบัญชี', steps: 'ทำตามทีละขั้นตามสถานะ', shadow: 'เช็ค 4 ข้อว่าติดเงาไหม',
@@ -1257,7 +1279,8 @@ function renderTabbar() {
   $('#tabbar').innerHTML = Object.entries(TABBAR).map(([k, t]) => `<button data-go="${k}" ${cur(k)}>${ic(TABS[k][1])}<span>${t}</span></button>`).join('')
     + `<button id="moreBtn" ${TABBAR[tab] ? '' : 'aria-current="page"'} aria-haspopup="dialog">${ic('menu')}<span>เพิ่มเติม</span></button>`;
   $('#moreList').innerHTML = Object.entries(TABS).map(([k, [t, i]]) =>
-    `<button class="sheetrow" data-go="${k}" ${cur(k)}><span class="ico">${ic(i)}</span><span>${t}<span class="meta">${TAB_DESC[k]}</span></span></button>`).join('');
+    `<button class="sheetrow" data-go="${k}" ${cur(k)}><span class="ico">${ic(i)}</span><span>${t}<span class="meta">${TAB_DESC[k]}</span></span></button>`).join('')
+    + `<a class="sheetrow" href="${CONTACT_URL}" target="_blank" rel="noopener"><span class="ico">${ic('post')}</span><span>ติดต่อเรา ↗<span class="meta">ทักมาที่ @${CONTACT_X} บน X</span></span></a>`;
 }
 function show(t) {
   tab = TABS[t] ? t : 'home';
@@ -1488,6 +1511,16 @@ $('#saveDraft').onclick = () => {
   acc().drafts.unshift({subject: $('#mailSubject').value, body: $('#mailOut').value, th: $('#thStale').hidden && $('#mailTh').dataset.has ? $('#mailTh').textContent : '', at: Date.now()});
   save(); renderAll(); toast('บันทึกร่างแล้ว');
 };
+
+// Visitor count: Cloudflare Web Analytics (free, no cookies, does not use the Vercel quota).
+// Paste the token from dash.cloudflare.com → Web Analytics between the quotes. Empty = nothing is counted.
+const CF_ANALYTICS_TOKEN = 'dd377d5fa3be4b319ca09392022ddd25';
+if (/^[\w-]{10,}$/.test(CF_ANALYTICS_TOKEN)) {
+  const s = Object.assign(document.createElement('script'), {defer: true, src: 'https://static.cloudflareinsights.com/beacon.min.js'});
+  s.dataset.cfBeacon = JSON.stringify({token: CF_ANALYTICS_TOKEN});
+  document.head.append(s);
+  $('#statsNote').hidden = false; // tell visitors only when counting is really on
+}
 
 // bump this whenever rules, links or the "situation" card change
 const UPDATED = '2026-12-01';
