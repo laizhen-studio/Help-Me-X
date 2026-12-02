@@ -562,7 +562,7 @@ dialog.sheet h3:focus{outline:none}
   </div>
 </section>
 
-<footer >เว็บนี้ไม่ใช่บริการของ X Corp. และข้อมูลทั้งหมดเก็บในเบราว์เซอร์ของคุณเท่านั้น<span id="statsNote" hidden> (เรานับแค่จำนวนผู้เข้าชมแบบไม่ระบุตัวตน)</span> · สร้างและดูแลโดย <a data-contact target="_blank" rel="noopener"></a> (ติดต่อได้ทาง X) · <span data-updated></span></footer>
+<footer >เว็บนี้ไม่ใช่บริการของ X Corp. และข้อมูลทั้งหมดเก็บในเบราว์เซอร์ของคุณเท่านั้น<span id="statsNote" hidden></span> · สร้างและดูแลโดย XZH01EN · <span data-updated></span></footer>
 </main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="เมนูหลัก"></nav>
@@ -609,7 +609,7 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n
 
 const STATUS = {
   suspended: {th:'ถูกระงับ', full:'ถูกระงับ (Suspended)', c:'var(--c-red)', en:'suspended', subj:'Appeal: suspended account', how:'โปรไฟล์ขึ้นว่า Account suspended หรือได้อีเมลแจ้งว่าถูกระงับ'},
-  rejected:  {th:'อุทธรณ์ไม่ผ่าน', full:'อุทธรณ์ถูกปฏิเสธ (Appeal denied)', c:'var(--c-pink)', en:'suspended', subj:'Follow-up appeal with new information', how:'ได้อีเมลตอบอุทธรณ์ว่าข้อมูล "ไม่เพียงพอ" ที่จะเปลี่ยนคำตัดสิน'},
+  rejected:  {th:'อุทธรณ์ไม่ผ่าน', full:'อุทธรณ์ถูกปฏิเสธ (Appeal denied)', c:'var(--c-pink)', en:'restricted', subj:'Follow-up appeal with new information', how:'ได้อีเมลตอบอุทธรณ์ว่า "ไม่มีเหตุผลเพียงพอที่จะเปลี่ยนแปลงการตัดสินใจเดิม"'},
   locked:    {th:'ถูกล็อก', full:'ถูกล็อก (Locked)', c:'var(--c-amber)', en:'locked, and I am unable to complete the verification process', subj:'Locked account - unable to verify', how:'ล็อกอินแล้วถูกบังคับให้ยืนยันเบอร์/อีเมล หรือแก้ปริศนา'},
   limited:   {th:'ถูกจำกัด', full:'ถูกจำกัดการใช้งาน (Limited)', c:'var(--c-purple)', en:'temporarily limited', subj:'Appeal: account limitation', how:'เข้าได้ แต่โพสต์/ไลก์/รีโพสต์ไม่ได้ หรือมีแจ้งว่าจำกัดชั่วคราว'},
   readonly:  {th:'อ่านอย่างเดียวถาวร', full:'อ่านอย่างเดียวถาวร (Permanent read-only)', c:'var(--c-red)', en:'placed in permanent read-only mode', subj:'Appeal: permanent read-only account', how:'ล็อกอินได้ แต่โพสต์/ไลก์/รีโพสต์ไม่ได้ และหน้าจอเขียนว่าเป็นแบบ "ถาวร" (permanent)'},
@@ -677,8 +677,10 @@ const STEPS = {
 // common X messages → meaning, next step, status to switch to (null = no status change)
 const MSGS = [
   ['Your account is suspended / บัญชีของคุณถูกระงับ', 'บัญชีถูกระงับ ต้องยื่นอุทธรณ์', 'suspended'],
-  ['ข้อมูลไม่เพียงพอที่จะเปลี่ยนคำตัดสิน / we have determined a violation did take place', 'อุทธรณ์ไม่ผ่าน ยื่นใหม่ได้เฉพาะเมื่อมีข้อมูลใหม่', 'rejected'],
-  ['เข้าสู่ระบบแล้วทำตามคำแนะนำบนหน้าจอ / log in and follow the on-screen instructions', 'ยังอาจแก้เองได้ ให้ล็อกอินบนคอมพิวเตอร์แล้วทำทุกขั้นจนจบ', null],
+  // wording below is verbatim from real X emails (Thai version) received by users
+  ['ในกรณีนี้ไม่มีเหตุผลเพียงพอที่จะเปลี่ยนแปลงการตัดสินใจเดิม', 'อุทธรณ์ไม่ผ่าน ยื่นใหม่ได้เฉพาะเมื่อมีข้อมูลใหม่ที่ยังไม่เคยแจ้ง', 'rejected'],
+  ['การละเมิดข้อบังคับของเราด้านพฤติกรรมที่สร้างความเข้าใจผิด', 'ส่วนใหญ่หมายถึงพฤติกรรมเหมือนบอทหรือปั่นยอด เช่น แลกฟอล แลกยอด ฟอลรัว ให้ทำแบบประเมินแล้วเลือกเหตุผล สแปม / ปั่นระบบ ในข้อแรก', null],
+  ['เข้าสู่ระบบบัญชีของคุณและทำตามคำแนะนำที่แสดงบนหน้าจอจนเสร็จสิ้น', 'ล็อกอินบนคอมพิวเตอร์แล้วทำทุกขั้นจนจบ บางเคสจะเจอหน้า "อ่านอย่างเดียวถาวร" แทน ถ้าเจอให้เปลี่ยนสถานะเป็นแบบนั้น', null],
   ['Your account is permanently in read-only mode / อ่านอย่างเดียวถาวร', 'ดูได้อย่างเดียวแบบถาวร โพสต์ไม่ได้', 'readonly'],
   ['Your original case is already in the queue. Please wait to hear back from us on the original case.', 'เคสเดิมยังเปิดอยู่ ส่งซ้ำไม่ได้ ให้รอคำตอบทางอีเมล และไม่ต้องกดซ้ำ', null],
   ['We\'ve temporarily limited some of your account features', 'ถูกจำกัดชั่วคราว รอให้ครบเวลา หรือลบโพสต์ตามที่ระบบบอก', 'limited'],
@@ -776,7 +778,7 @@ function score(answers) {
 }
 
 // Thai mirrors of the English email parts, so the user understands what they send
-const STATUS_TH = {readonly:'ถูกจำกัดให้อ่านได้อย่างเดียวแบบถาวร', hacked:'ถูกคนอื่นยึดไป และฉันเข้าใช้งานไม่ได้แล้ว', suspended:'ถูกระงับ', rejected:'ถูกระงับ', locked:'ถูกล็อก และฉันยืนยันตัวตนให้เสร็จไม่ได้', limited:'ถูกจำกัดการใช้งานชั่วคราว', shadowban:'ถูกลดการมองเห็นในการค้นหาและการตอบกลับ', unsure:'ถูกจำกัดการใช้งาน'};
+const STATUS_TH = {readonly:'ถูกจำกัดให้อ่านได้อย่างเดียวแบบถาวร', hacked:'ถูกคนอื่นยึดไป และฉันเข้าใช้งานไม่ได้แล้ว', suspended:'ถูกระงับ', rejected:'ถูกจำกัดการใช้งาน (ล็อกหรือระงับ)', locked:'ถูกล็อก และฉันยืนยันตัวตนให้เสร็จไม่ได้', limited:'ถูกจำกัดการใช้งานชั่วคราว', shadowban:'ถูกลดการมองเห็นในการค้นหาและการตอบกลับ', unsure:'ถูกจำกัดการใช้งาน'};
 const FIX_TH = {
   spam:'หยุดกิจกรรมอัตโนมัติ กิจกรรมทีละมาก ๆ และกิจกรรมซ้ำ ๆ ทั้งหมด และออกจากกลุ่มแลกฟอลหรือแลกยอดแล้ว', evasion:'หยุดใช้บัญชีอื่นเพื่อเลี่ยงการจำกัด',
   identity:'ระบุชัดเจนว่าเป็นบัญชีแฟนคลับหรือล้อเลียน และลบข้อมูลโปรไฟล์ที่ทำให้เข้าใจผิด', abuse:'ลบโพสต์ที่เป็นปัญหา และจะไม่โจมตีผู้ใช้คนอื่น',
