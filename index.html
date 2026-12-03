@@ -249,6 +249,8 @@ a.sheetrow{text-decoration:none}
 .outempty .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:4px}
 .outempty b{color:var(--text);font-size:1rem}
 .subh{margin:20px 0 2px;font-size:1rem}
+.gatechk{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;color:var(--text);font-size:.9rem;font-weight:600;cursor:pointer}
+.gatechk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--c-teal)}
 .story{margin-top:16px;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
 .story h4{margin:0 0 4px;font-size:1rem;display:flex;align-items:center;gap:8px}
 .story textarea{background:var(--surface);min-height:90px}
@@ -460,6 +462,7 @@ dialog.sheet h3:focus{outline:none}
         <option value="mistake">เชื่อว่าระบบเข้าใจผิด (ไม่ได้ทำผิด)</option>
         <option value="admit">ยอมรับว่าพลาด ขอโอกาสแก้ไข</option>
         <option value="hacked">บัญชีถูกแฮก / มีคนอื่นใช้</option>
+        <option value="mislabel">ถูกติดป้ายเนื้อหาละเอียดอ่อนผิด (คอสเพลย์ ศิลปะ ภาพ AI)</option>
       </select>
       <p class="note" id="toneNote"></p>
       <div class="story">
@@ -479,6 +482,11 @@ dialog.sheet h3:focus{outline:none}
         <textarea id="fDetails" placeholder="e.g. Last week I joined a follow-for-follow post and followed about 200 accounts in one night. I have deleted that post and left the group."></textarea>
         <a class="btn ghost sm" id="trBack" target="_blank" rel="noopener">ขั้นที่ 3: แปลกลับเป็นไทย เพื่อเช็คว่าความหมายตรง ↗</a>
         <p class="muted" style="margin:8px 0 0">เมื่อกดปุ่มแปล ข้อความในกล่องจะถูกส่งไปที่ Google Translate ถ้าแปลกลับแล้วความหมายผิด ให้แก้ภาษาไทยในขั้นที่ 1 ให้สั้นและชัดขึ้น แล้วแปลใหม่</p>
+      </div>
+      <div class="note" id="lockGate" style="--c:var(--c-amber);margin-top:16px" hidden>
+        <b>ทำตามขั้นตอนบนหน้าจอของ X ให้จบก่อน ค่อยอุทธรณ์</b><br>
+        บัญชีที่ถูกล็อกต้องแก้ผ่านหน้าจอหลังล็อกอิน เช่น ยืนยันตัวตน ลบโพสต์ หรือรอให้ครบเวลา คำอุทธรณ์ของบัญชีที่ถูกล็อกมักถูกตรวจโดยระบบอัตโนมัติ และได้คำตอบเดิมว่า "ไม่มีเหตุผลเพียงพอ" ไม่ว่าจะเขียนดีแค่ไหน
+        <label class="gatechk"><input type="checkbox" id="fScreenDone"> ล็อกอินบนคอมพิวเตอร์ และทำตามหน้าจอจนจบแล้ว หรือล็อกอินแล้วไม่มีขั้นตอนให้ทำ</label>
       </div>
       <p class="muted" id="mailBasis"></p>
       <div class="btns"><button class="btn" id="gen">สร้างข้อความ</button></div>
@@ -614,6 +622,7 @@ const STATUS = {
   limited:   {th:'ถูกจำกัด', full:'ถูกจำกัดการใช้งาน (Limited)', c:'var(--c-purple)', en:'temporarily limited', subj:'Appeal: account limitation', how:'เข้าได้ แต่โพสต์/ไลก์/รีโพสต์ไม่ได้ หรือมีแจ้งว่าจำกัดชั่วคราว'},
   readonly:  {th:'อ่านอย่างเดียวถาวร', full:'อ่านอย่างเดียวถาวร (Permanent read-only)', c:'var(--c-red)', en:'placed in permanent read-only mode', subj:'Appeal: permanent read-only account', how:'ล็อกอินได้ แต่โพสต์/ไลก์/รีโพสต์ไม่ได้ และหน้าจอเขียนว่าเป็นแบบ "ถาวร" (permanent)'},
   shadowban: {th:'ติดเงา', full:'ติดเงา (Shadowban)', c:'var(--c-blue)', en:'showing reduced visibility in search and replies', subj:'Reduced visibility on account', how:'ใช้งานได้ปกติ แต่คนอื่นค้นหาไม่เจอ หรือรีพลายถูกซ่อน'},
+  sensitive: {th:'ติดป้าย sensitive', full:'ติดป้ายเนื้อหาละเอียดอ่อน (Sensitive label)', c:'var(--c-blue)', en:'labeled as containing sensitive content', subj:'Request to review a sensitive content label', how:'โปรไฟล์หรือโพสต์ขึ้นคำเตือนเนื้อหาละเอียดอ่อน ทั้งที่ไม่ได้โพสต์ภาพ 18+ (เช่น คอสเพลย์ ศิลปะ ภาพ AI)'},
   hacked:    {th:'ถูกแฮก', full:'ถูกแฮก (Hacked)', c:'var(--c-teal)', en:'taken over by someone else, and I can no longer access it', subj:'Hacked account - request to regain access', how:'มีคนอื่นเปลี่ยนรหัสผ่าน/อีเมล หรือมีโพสต์ที่คุณไม่ได้ทำเอง'},
   unsure:    {th:'ไม่แน่ใจ', full:'ไม่แน่ใจ', c:'var(--c-gray)', en:'restricted', subj:'Appeal: account restriction'},
 };
@@ -662,6 +671,18 @@ const STEPS = {
     'หยุดพฤติกรรมเสี่ยง 48–72 ชม. แล้วเช็คซ้ำ ส่วนใหญ่จะหายเองภายในไม่กี่วันถึง 2 สัปดาห์',
     'ทำ "ประเมินสาเหตุ" เพื่อดูว่าพฤติกรรมไหนทำให้ติดเงา',
     'ถ้าเกิน 2 สัปดาห์ ค่อยติดต่อ X ผ่านเมนู "ร่างคำอุทธรณ์"',
+    // appended (step ticks are index-based)
+    'ถ้าโปรไฟล์ขึ้นคำเตือนเนื้อหาละเอียดอ่อน ทั้งที่ไม่ได้โพสต์ภาพ 18+ (เช่น คอสเพลย์ ศิลปะ ภาพ AI) อาจเป็นการกรองผิดของระบบ ซึ่ง X ยอมรับแล้วเมื่อ 1 ธ.ค. 2569 ไม่ต้องรอ 2 สัปดาห์ ยื่นอุทธรณ์ได้เลย โดยเลือกแนวทาง "ถูกติดป้ายผิด" ในเมนู "ร่างคำอุทธรณ์"',
+    'ถ้าจะตอบโพสต์ของทีมงาน X เพื่อขอให้ช่วยตรวจ ให้ตอบครั้งเดียวอย่างสุภาพ <b>อย่าแท็กซ้ำ ๆ หรือชวนคนอื่นแท็กรัว ๆ</b> เพราะการแท็กจำนวนมากนับเป็นสแปม และอาจทำให้โดนหนักขึ้น',
+  ],
+  sensitive: [
+    '<b>เช็คการตั้งค่าก่อน:</b> Settings and privacy → Privacy and safety → Your posts → "Mark media you post as having material that may be sensitive" ต้อง<b>ปิด</b> ถ้าไม่ได้โพสต์ภาพ 18+ เพราะถ้าเปิดไว้ ทุกรูปที่โพสต์จะถูกติดป้ายเอง',
+    'เปลี่ยนรูปโปรไฟล์และหน้าปกเป็นรูปที่ไม่เสี่ยงไว้ชั่วคราว เช่น รูปที่ไม่โชว์ผิวมาก',
+    'ถ้ามีโพสต์ที่ระบบอาจเข้าใจผิด จะซ่อนหรือลบชั่วคราวก็ได้ (ไม่บังคับ ถ้าไม่อยากเสียโพสต์ให้ข้ามข้อนี้)',
+    'เปิดโพสต์ที่ถูกติดป้าย กด ⋯ มุมขวาบน ถ้ามีตัวเลือกอย่าง "Appeal" หรือ "Review" ให้กดแล้วบอกสั้น ๆ ว่า "This content is not adult content" (บางบัญชีเท่านั้นที่มีปุ่มนี้)',
+    'ยื่นอุทธรณ์ผ่านฟอร์ม: เปิดใน<b>เบราว์เซอร์</b> (ไม่ใช่แอป) ล็อกอินบัญชีที่โดน แล้วไปที่ <a href="https://help.x.com/en/forms" target="_blank" rel="noopener">help.x.com/en/forms</a> เลือกหมวดที่เกี่ยวกับเนื้อหาละเอียดอ่อน (ชื่อหมวดอาจต่างจากนี้) ใช้ข้อความจากเมนู "ร่างคำอุทธรณ์" แนวทาง "ถูกติดป้ายผิด" และใส่ลิงก์โพสต์ที่โดน',
+    'ถ้าจะตอบโพสต์ของทีมงาน X เพื่อขอให้ช่วยตรวจ ให้ตอบ<b>ครั้งเดียว</b>อย่างสุภาพ อย่าแท็กซ้ำหรือชวนคนอื่นแท็กรัว ๆ เพราะการแท็กจำนวนมากนับเป็นสแปม',
+    'X บอกว่ากำลังแก้ทั้งระบบ (1 ธ.ค. 2569) หลังยื่นแล้วให้รอ 2–3 วัน แล้วเช็คซ้ำในเมนู "เช็คติดเงา" ข้อ 4 บางบัญชีอาจหายเองโดยไม่ต้องรอคำตอบ',
   ],
   hacked: [
     'ไปที่ x.com แล้วกด "ลืมรหัสผ่าน?" กู้ด้วยอีเมล เบอร์โทร หรือชื่อผู้ใช้ ให้ทำบนคอมพิวเตอร์และปิด VPN ก่อน',
@@ -677,13 +698,17 @@ const STEPS = {
 // common X messages → meaning, next step, status to switch to (null = no status change)
 const MSGS = [
   ['Your account is suspended / บัญชีของคุณถูกระงับ', 'บัญชีถูกระงับ ต้องยื่นอุทธรณ์', 'suspended'],
+  ['ขณะนี้บัญชีของคุณ (@...) ถูกระงับใช้งาน สำหรับข้อมูลเพิ่มเติม โปรดเข้าสู่ระบบที่ x.com (ป๊อปอัปในแอป)', 'แอปไม่แสดงรายละเอียดและไม่มีปุ่มอุทธรณ์ ให้เปิด x.com ในเบราว์เซอร์ (ไม่ใช่แอป) แล้วล็อกอิน เพื่อดูว่าต้องยืนยันตัวตน ลบโพสต์ หรือยื่นอุทธรณ์', 'suspended'],
   // wording below is verbatim from real X emails (Thai version) received by users
   ['ในกรณีนี้ไม่มีเหตุผลเพียงพอที่จะเปลี่ยนแปลงการตัดสินใจเดิม', 'อุทธรณ์ไม่ผ่าน ยื่นใหม่ได้เฉพาะเมื่อมีข้อมูลใหม่ที่ยังไม่เคยแจ้ง', 'rejected'],
   ['การละเมิดข้อบังคับของเราด้านพฤติกรรมที่สร้างความเข้าใจผิด', 'ส่วนใหญ่หมายถึงพฤติกรรมเหมือนบอทหรือปั่นยอด เช่น แลกฟอล แลกยอด ฟอลรัว ให้ทำแบบประเมินแล้วเลือกเหตุผล สแปม / ปั่นระบบ ในข้อแรก', null],
   ['เข้าสู่ระบบบัญชีของคุณและทำตามคำแนะนำที่แสดงบนหน้าจอจนเสร็จสิ้น', 'ล็อกอินบนคอมพิวเตอร์แล้วทำทุกขั้นจนจบ บางเคสจะเจอหน้า "อ่านอย่างเดียวถาวร" แทน ถ้าเจอให้เปลี่ยนสถานะเป็นแบบนั้น', null],
   ['Your account is permanently in read-only mode / อ่านอย่างเดียวถาวร', 'ดูได้อย่างเดียวแบบถาวร โพสต์ไม่ได้', 'readonly'],
   ['Your original case is already in the queue. Please wait to hear back from us on the original case.', 'เคสเดิมยังเปิดอยู่ ส่งซ้ำไม่ได้ ให้รอคำตอบทางอีเมล และไม่ต้องกดซ้ำ', null],
+  ['ทีมสนับสนุนระบบอัตโนมัติของเราได้ตรวจสอบแล้ว', 'คำอุทธรณ์ถูกตรวจโดยระบบอัตโนมัติ ไม่ใช่คน ส่งซ้ำมักได้คำตอบเดิม ให้ล็อกอินแล้วทำตามขั้นตอนบนหน้าจอแทน', null],
+  ['"โดยเฉพาะอย่างยิ่ง:" แล้วไม่มีข้อความต่อ', 'อีเมลไม่ได้ระบุว่าผิดกฎข้อไหน เป็นข้อความสำเร็จรูป ให้ประเมินเองในเมนู "ประเมินสาเหตุ" ว่าน่าจะเป็นเรื่องอะไร', null],
   ['We\'ve temporarily limited some of your account features', 'ถูกจำกัดชั่วคราว รอให้ครบเวลา หรือลบโพสต์ตามที่ระบบบอก', 'limited'],
+  ['This profile may include potentially sensitive content (คนอื่นเห็นคำเตือนนี้บนโปรไฟล์)', 'บัญชีถูกติดป้าย sensitive ถ้าไม่ได้โพสต์ภาพ 18+ อาจเป็นการติดผิดที่ X ยอมรับแล้ว', 'sensitive'],
   ['Caution: This account is temporarily restricted (คนอื่นเห็นคำเตือนนี้บนโปรไฟล์)', 'X พบกิจกรรมผิดปกติ ให้หยุดใช้งานหนักและทำตามขั้นตอนบนหน้าจอ', 'limited'],
   ['Your account has been locked / Verify your identity', 'ถูกล็อก ต้องยืนยันเบอร์ อีเมล หรือแก้ปริศนาก่อน', 'locked'],
 ];
@@ -702,6 +727,8 @@ const CATS = {
   age:      {th:'อายุต่ำกว่าเกณฑ์', c:'var(--c-gray)', en:'Minimum age requirement', fix:'prepared proof of my age', todo:'ตรวจวันเกิดในบัญชี ถ้าใส่ผิด X จะขอเอกสารยืนยันอายุ'},
   security: {th:'ถูกแฮก / ล็อกอินผิดปกติ', c:'var(--c-teal)', en:'Account security', fix:'secured my email account and changed my passwords', todo:'เปลี่ยนรหัสผ่านอีเมล เปิด 2FA และเลือกแนวทาง "บัญชีถูกแฮก" ตอนร่างคำอุทธรณ์'},
   scam:     {th:'หลอกลวง / ของผิดกฎหมาย', c:'var(--c-amber)', en:'Financial scams and illegal goods', fix:'removed all posts promoting the services in question', todo:'ลบโพสต์ขายบัญชีหรือยอดฟอล ลิงก์พนัน และโพสต์แจกคริปโต'},
+  // not a violation: X admitted (Dec 2026) its systems over-labelled cosplay/art/AI images as sensitive
+  mislabel: {th:'อาจถูกติดป้าย sensitive ผิด', c:'var(--c-blue)', en:'Sensitive media (likely mislabeled)', fix:'', notViolation:true, url:'https://x.com/michaelo/status/2127942978933313932', todo:'ไม่ได้ทำผิด เลือกแนวทาง "ถูกติดป้ายผิด" ตอนร่างคำอุทธรณ์ เพื่อขอให้ตรวจด้วยคนและปลดป้าย'},
 };
 // index = answer key saved in localStorage; append only, never reorder
 const QUESTIONS = [
@@ -731,6 +758,7 @@ const QUESTIONS = [
   ['spam','กลุ่มแลกยอด','อยู่ในกลุ่มหรือแชทที่นัดกันกดไลก์ รีโพสต์ รีพลาย หรือดูโพสต์ให้กัน'],
   ['spam','โพสต์เรียกยอด','เช่น "ใครเห็นตอบ yes" "รีพลายคำนี้แล้วจะฟอลกลับ"'],
   ['spam','DM ข้อความเดิมหลายคน','ส่ง DM ข้อความหรือลิงก์เดียวกันให้หลายคนหรือหลายกลุ่มซ้ำ ๆ'],
+  ['mislabel','คอสเพลย์ แฟชั่น ศิลปะ หรือภาพ AI','ภาพที่ไม่ใช่ 18+ แต่บัญชีโดนติดป้าย sensitive หรือคนมองไม่เห็น'],
 ];
 const QUIZ = [
   {title:'X แจ้งเหตุผลมาไหม?', sub:'ดูในอีเมลจาก X หรือแจ้งเตือนในแอป ถ้าเขียนว่า "พฤติกรรมที่สร้างความเข้าใจผิด" ส่วนใหญ่ให้เลือก สแปม / ปั่นระบบ ถ้าไม่แน่ใจให้เลือก "ไม่ทราบ"', reason:true},
@@ -738,7 +766,7 @@ const QUIZ = [
   {title:'การแลกฟอล แลกยอด และ DM', sub:'กลุ่มนี้คือสาเหตุที่เจอบ่อยในช่วงนี้ แม้จะเป็นบัญชีติ๊กฟ้าก็โดนได้', cats:['spam'], qs:[22,23,24,25,5]},
   {title:'บัญชีและตัวตน', sub:'เลือกทุกข้อที่ตรงกับบัญชีนี้ ถ้าไม่มีข้อไหนตรง กดข้ามได้', cats:['evasion','identity']},
   {title:'การตอบโต้กับคนอื่น', sub:'ตอบตามจริง ไม่มีใครเห็นคำตอบนอกจากคุณ', cats:['abuse','hate','violence']},
-  {title:'รูป คลิป และลิขสิทธิ์', sub:'เลือกทุกข้อที่เคยทำ', cats:['media','copyright']},
+  {title:'รูป คลิป และลิขสิทธิ์', sub:'เลือกทุกข้อที่ตรงกับบัญชีของคุณ', cats:['media','copyright','mislabel']},
   {title:'ข้อมูลส่วนตัวและอายุ', sub:'เลือกทุกข้อที่ตรง', cats:['privacy','age']},
   {title:'ความปลอดภัยของบัญชี', sub:'ข้อนี้ช่วยดูว่าบัญชีอาจถูกแฮกหรือไม่', cats:['security']},
   {title:'การขายและโปรโมต', sub:'เลือกทุกข้อที่เคยโพสต์', cats:['scam']},
@@ -778,7 +806,7 @@ function score(answers) {
 }
 
 // Thai mirrors of the English email parts, so the user understands what they send
-const STATUS_TH = {readonly:'ถูกจำกัดให้อ่านได้อย่างเดียวแบบถาวร', hacked:'ถูกคนอื่นยึดไป และฉันเข้าใช้งานไม่ได้แล้ว', suspended:'ถูกระงับ', rejected:'ถูกจำกัดการใช้งาน (ล็อกหรือระงับ)', locked:'ถูกล็อก และฉันยืนยันตัวตนให้เสร็จไม่ได้', limited:'ถูกจำกัดการใช้งานชั่วคราว', shadowban:'ถูกลดการมองเห็นในการค้นหาและการตอบกลับ', unsure:'ถูกจำกัดการใช้งาน'};
+const STATUS_TH = {sensitive:'ถูกติดป้ายว่ามีเนื้อหาละเอียดอ่อน', readonly:'ถูกจำกัดให้อ่านได้อย่างเดียวแบบถาวร', hacked:'ถูกคนอื่นยึดไป และฉันเข้าใช้งานไม่ได้แล้ว', suspended:'ถูกระงับ', rejected:'ถูกจำกัดการใช้งาน (ล็อกหรือระงับ)', locked:'ถูกล็อก และฉันยืนยันตัวตนให้เสร็จไม่ได้', limited:'ถูกจำกัดการใช้งานชั่วคราว', shadowban:'ถูกลดการมองเห็นในการค้นหาและการตอบกลับ', unsure:'ถูกจำกัดการใช้งาน'};
 const FIX_TH = {
   spam:'หยุดกิจกรรมอัตโนมัติ กิจกรรมทีละมาก ๆ และกิจกรรมซ้ำ ๆ ทั้งหมด และออกจากกลุ่มแลกฟอลหรือแลกยอดแล้ว', evasion:'หยุดใช้บัญชีอื่นเพื่อเลี่ยงการจำกัด',
   identity:'ระบุชัดเจนว่าเป็นบัญชีแฟนคลับหรือล้อเลียน และลบข้อมูลโปรไฟล์ที่ทำให้เข้าใจผิด', abuse:'ลบโพสต์ที่เป็นปัญหา และจะไม่โจมตีผู้ใช้คนอื่น',
@@ -804,10 +832,11 @@ const purposeOf = a => {
   const k = purposeKeyOf(a), own = a.form.purpose?.trim();
   return k !== 'other' ? {en: PURPOSES[k][1], th: PURPOSES[k][0]} : {en: own || 'personal use', th: own ? ` "${own}"` : 'ใช้งานส่วนตัว'};
 };
-const toneOf = a => a.form.tone || (a.status === 'hacked' ? 'hacked' : 'mistake');
+const toneOf = a => a.form.tone || (a.status === 'hacked' ? 'hacked' : a.status === 'sensitive' ? 'mislabel'
+  : score(a.answers).includes('mislabel') && !score(a.answers).some(c => c !== 'mislabel' && c !== 'security') ? 'mislabel' : 'mistake');
 
 function makeEmail(a) {
-  const f = {...a.form, tone: toneOf(a)}, cats = score(a.answers).filter(c => c !== 'security'), st = STATUS[a.status] || STATUS.unsure;
+  const f = {...a.form, tone: toneOf(a)}, cats = score(a.answers).filter(c => c !== 'security' && !CATS[c].notViolation), st = STATUS[a.status] || STATUS.unsure;
   const h = a.handle ? '@' + a.handle : '@[your handle]';
   const top = cats.slice(0, 2), fixes = cats.slice(0, 3);
   const policies = top.length ? top.map(c => CATS[c].en).join(' and ') + (top.length > 1 ? ' policies' : ' policy') : '';
@@ -817,32 +846,31 @@ function makeEmail(a) {
   const en = [], th = [];
   const add = (e, t) => { en.push(e, ''); th.push(t, ''); };
 
-  add('Hello X Support Team,', 'เรียนทีมซัพพอร์ตของ X');
-  add(`My account ${h}${f.email ? ` (registered email: ${f.email})` : ''} has been ${st.en}.`,
-      `บัญชี ${h} ของฉัน${f.email ? ` (อีเมลที่ลงทะเบียน: ${f.email}) ` : ''}${STATUS_TH[a.status] || STATUS_TH.unsure}`);
-  if (rejected) add('I understand that my previous appeal was reviewed and denied. I am writing again because I have new information that I did not include before.',
-      'ฉันทราบว่าอุทธรณ์ครั้งก่อนได้รับการพิจารณาและถูกปฏิเสธแล้ว ที่เขียนมาอีกครั้งเพราะมีข้อมูลใหม่ที่ยังไม่เคยแจ้ง');
-  // the user's own words come first, so no two appeals read the same
-  add(`${rejected ? 'New information' : 'What happened'}: ${details || '[DESCRIBE YOUR SITUATION HERE]'}`,
-      `${rejected ? 'ข้อมูลใหม่' : 'สิ่งที่เกิดขึ้น'}: ${!details ? '[ยังไม่ได้เขียน]' : f.thai?.trim() ? `${f.thai.trim()} (จากที่คุณเล่าเป็นภาษาไทย ให้กดแปลกลับเพื่อเช็คว่าภาษาอังกฤษตรงกัน)` : `"${details}" (ข้อความที่คุณเขียนเอง)`}`);
-  if (f.tone === 'hacked') {
-    add('I believe my account was compromised. I noticed activity that I did not perform, such as unfamiliar posts, follows, or login alerts. I have since secured my email account and changed my passwords, and I am ready to verify my identity so I can regain control of the account.',
-        'ฉันเชื่อว่าบัญชีถูกแฮก เพราะพบกิจกรรมที่ฉันไม่ได้ทำเอง เช่น โพสต์ การฟอล หรือการแจ้งเตือนล็อกอินที่ไม่คุ้นเคย ตอนนี้ฉันรักษาความปลอดภัยของอีเมลและเปลี่ยนรหัสผ่านแล้ว และพร้อมยืนยันตัวตนเพื่อกู้บัญชีคืน');
+  // kept short on purpose: the user's own story is the main body, the template only frames it,
+  // so appeals from different people do not read alike
+  add('Hello,', 'สวัสดี');
+  add(`My account ${h}${f.email ? ` (email: ${f.email})` : ''} has been ${st.en}.`,
+      `บัญชี ${h} ของฉัน${f.email ? ` (อีเมล: ${f.email}) ` : ''}${STATUS_TH[a.status] || STATUS_TH.unsure}`);
+  add(`${rejected ? 'My previous appeal was denied. New information: ' : ''}${details || '[DESCRIBE YOUR SITUATION HERE]'}`,
+      `${rejected ? 'อุทธรณ์ครั้งก่อนถูกปฏิเสธ ข้อมูลใหม่คือ: ' : ''}${!details ? '[ยังไม่ได้เขียน]' : f.thai?.trim() ? `${f.thai.trim()} (จากที่คุณเล่าเป็นภาษาไทย ให้กดแปลกลับเพื่อเช็คว่าภาษาอังกฤษตรงกัน)` : `"${details}" (ข้อความที่คุณเขียนเอง)`}`);
+  if (f.tone === 'mislabel') {
+    add('My content is cosplay, fashion, or art, not adult content. X has acknowledged recent over-enforcement on some content types, so I believe this label is a mistake.',
+        'เนื้อหาของฉันเป็นคอสเพลย์ แฟชั่น หรือศิลปะ ไม่ใช่เนื้อหาสำหรับผู้ใหญ่ X ยอมรับแล้วว่าช่วงนี้ระบบบังคับใช้เข้มเกินไปกับเนื้อหาบางประเภท ฉันจึงเชื่อว่าป้ายนี้ติดผิด');
+  } else if (f.tone === 'hacked') {
+    add('Someone else took over my account. I have secured my email, changed my passwords, and I can verify my identity.',
+        'มีคนอื่นยึดบัญชีของฉันไป ตอนนี้ฉันรักษาความปลอดภัยอีเมลและเปลี่ยนรหัสผ่านแล้ว และยืนยันตัวตนได้');
   } else if (f.tone === 'admit') {
-    add(`I have reviewed the X Rules, and I understand that some of my activity may have violated the ${policies || 'X Rules'}. This was not my intention, and I sincerely apologize.` +
-        (fixes.length ? ` I have since ${fixes.map(c => CATS[c].fix).join(', and ')}.` : '') +
-        ` I use this account for ${purpose}, and I will follow the X Rules carefully going forward.`,
-        `ฉันได้อ่านกฎของ X แล้ว และเข้าใจว่ากิจกรรมบางอย่างของฉันอาจละเมิด${policiesTh || 'กฎของ X'} ฉันไม่ได้ตั้งใจ และขออภัยอย่างจริงใจ` +
-        (fixes.length ? ` ตอนนี้ฉัน${fixes.map(c => FIX_TH[c]).join(' และ')}` : '') +
-        ` ฉันใช้บัญชีนี้เพื่อ${purposeTh} และจะปฏิบัติตามกฎของ X อย่างระมัดระวังต่อจากนี้`);
+    add(`I apologize. I understand this may have broken the ${policies || 'X Rules'}.` +
+        (fixes.length ? ` I have since ${fixes.slice(0, 2).map(c => CATS[c].fix).join(', and ')}.` : '') + ' It will not happen again.',
+        `ฉันขออภัย และเข้าใจว่าสิ่งนี้อาจละเมิด${policiesTh || 'กฎของ X'}` +
+        (fixes.length ? ` ตอนนี้ฉัน${fixes.slice(0, 2).map(c => FIX_TH[c]).join(' และ')}` : '') + ' และจะไม่เกิดขึ้นอีก');
   } else {
-    add(`I have carefully reviewed the X Rules${policies ? `, in particular the ${policies},` : ''} and I believe this action may have been taken in error. I use this account for ${purpose}, and I have not knowingly engaged in any behavior that violates the rules.`,
-        `ฉันได้อ่านกฎของ X อย่างละเอียดแล้ว${policiesTh ? ` โดยเฉพาะ${policiesTh}` : ''} และเชื่อว่าการดำเนินการนี้อาจเกิดจากความผิดพลาด ฉันใช้บัญชีนี้เพื่อ${purposeTh} และไม่ได้ตั้งใจทำสิ่งใดที่ผิดกฎ`);
+    add(`I use this account for ${purpose}, and I believe this action was taken in error${policies ? ` (${policies})` : ''}.`,
+        `ฉันใช้บัญชีนี้เพื่อ${purposeTh} และเชื่อว่าการดำเนินการนี้เกิดจากความผิดพลาด${policiesTh ? ` (${policiesTh})` : ''}`);
   }
-  add('I kindly ask you to review my account and restore full access. I am happy to provide any further information you need. Thank you for your time.',
-      'ขอให้ช่วยตรวจสอบบัญชีของฉันอีกครั้งและคืนสิทธิ์การใช้งาน หากต้องการข้อมูลเพิ่มเติม ยินดีให้ข้อมูลเสมอ ขอบคุณที่สละเวลา');
-  en.push('Best regards,', f.name?.trim() || h);
-  th.push('ขอแสดงความนับถือ', f.name?.trim() || h);
+  add('Please review my account manually. Thank you.', 'ขอให้ช่วยตรวจบัญชีของฉันด้วยคน ขอบคุณ');
+  en.push(f.name?.trim() || h);
+  th.push(f.name?.trim() || h);
   return {subject: `${st.subj} ${h}`, body: en.join('\n'), th: th.join('\n')};
 }
 
@@ -886,6 +914,9 @@ function nextAction(x) {
   const todo = list.findIndex((_, i) => !sd[i]);
   if (st === 'unsure') return {go: 'acc', t: 'ระบุอาการของบัญชีก่อน', d: 'ดูรายการ "ไม่แน่ใจว่าบัญชีเป็นอะไร?" แล้วเลือกอาการที่ตรง ระบบจะแนะนำขั้นตอนให้ตรงกับเคส', b: 'ระบุอาการ'};
   if (st === 'hacked' && !sd[0]) return {go: 'steps', t: 'กู้บัญชีคืนก่อน', d: 'บัญชีที่ถูกแฮกต้องกู้รหัสผ่านและอีเมลก่อนทำอย่างอื่น', b: 'ดูขั้นตอนกู้บัญชี'};
+  // a wrong sensitive label is not a rule break: skip the quiz, fix the setting, then appeal
+  if (st === 'sensitive' && !sd[0]) return {go: 'steps', t: 'เช็คการตั้งค่าเนื้อหาละเอียดอ่อนก่อน', d: 'ถ้าเปิดตัวเลือก "Mark media you post as sensitive" ไว้ ทุกรูปจะถูกติดป้ายเอง ปิดแล้วค่อยอุทธรณ์', b: 'ดูขั้นตอน'};
+  if (st === 'sensitive' && !x.drafts.length) return {go: 'mail', t: 'ร่างคำอุทธรณ์ขอปลดป้าย', d: 'ใช้แนวทาง "ถูกติดป้ายผิด" ขอให้ X ตรวจด้วยคน', b: 'ร่างคำอุทธรณ์'};
   if (st === 'shadowban' && !Object.keys(x.shadow?.checks || {}).length) return {go: 'shadow', t: 'เช็คว่าติดเงาแบบไหน', d: 'เช็ค 4 ข้อแล้วบันทึกผล ใช้เวลาประมาณ 5 นาที', b: 'เริ่มเช็ค'};
   if (st !== 'hacked' && q < QUIZ.length) return {go: 'quiz', t: q ? `ทำแบบประเมินต่อ (ตอบแล้ว ${q}/${QUIZ.length})` : 'หาสาเหตุว่าผิดกฎข้อไหน', d: `ตอบคำถามสั้น ๆ ${QUIZ.length} ข้อ ผลจะใช้เขียนคำอุทธรณ์ให้ตรงจุด`, b: q ? 'ทำต่อ' : 'เริ่มประเมิน'};
   if (APPEAL_ST.includes(st) && !x.drafts.length) return {go: 'mail', t: 'ร่างคำอุทธรณ์', d: 'ได้ข้อความภาษาอังกฤษพร้อมคำแปลไทย สำหรับวางในฟอร์มของ X', b: 'ร่างคำอุทธรณ์'};
@@ -1041,7 +1072,7 @@ function renderQuiz() {
   const st = QUIZ[s], ids = st.reason ? [] : stepQs(st), picked = ids.filter(i => a.answers.q[i]).length;
   const tiles = st.reason
     ? [tile('data-reason=""', !a.answers.reason, 'ไม่ได้แจ้ง / ไม่ทราบ', 'ประเมินจากพฤติกรรมแทน'),
-       ...Object.entries(CATS).map(([k, v]) => tile(`data-reason="${k}"`, a.answers.reason === k, v.th, v.en, v.c))]
+       ...Object.entries(CATS).filter(([, v]) => !v.notViolation).map(([k, v]) => tile(`data-reason="${k}"`, a.answers.reason === k, v.th, v.en, v.c))]
     : ids.map(i => tile(`data-q="${i}"`, !!a.answers.q[i], QUESTIONS[i][1], QUESTIONS[i][2], CATS[QUESTIONS[i][0]].c));
   // no separate "skip": Next with nothing ticked already means "none of these"
   const next = s === QUIZ.length - 1 ? 'ดูผลประเมิน' : !st.reason && !picked ? 'ไม่มีข้อไหนตรง' : 'ถัดไป';
@@ -1061,12 +1092,15 @@ function renderQuiz() {
 }
 function renderResult(a) {
   const cats = score(a.answers);
-  const tone = cats[0] === 'security' ? 'บัญชีถูกแฮก' : cats.length ? 'ยอมรับว่าพลาด (ถ้าทำจริง) หรือ เชื่อว่าระบบเข้าใจผิด' : 'เชื่อว่าระบบเข้าใจผิด';
+  const real = cats.filter(c => !CATS[c].notViolation && c !== 'security');
+  const tone = cats[0] === 'security' ? 'บัญชีถูกแฮก'
+    : cats.includes('mislabel') && !real.length ? 'ถูกติดป้ายเนื้อหาละเอียดอ่อนผิด'
+    : real.length ? 'ยอมรับว่าพลาด (ถ้าทำจริง) หรือ เชื่อว่าระบบเข้าใจผิด' : 'เชื่อว่าระบบเข้าใจผิด';
   const picks = c => QUESTIONS.filter((q, i) => q[0] === c && a.answers.q[i]).map(q => q[1]);
   $('#quizBody').innerHTML = `
     <div class="bar"><i style="width:100%"></i></div>
     <p class="eyebrow">ผลประเมิน${a.handle ? ` · <span class="h">@${esc(a.handle)}</span>` : ''}</p>
-    <h2 class="qtitle">${cats.length ? `น่าจะเข้าข่าย ${cats.length} หมวด` : 'ยังไม่พบจุดเสี่ยงชัดเจน'}</h2>
+    <h2 class="qtitle">${real.length ? `น่าจะเข้าข่าย ${real.length} หมวด` : cats.includes('mislabel') ? 'น่าจะถูกระบบติดป้ายผิด ไม่ใช่การทำผิดกฎ' : cats.length ? 'น่าจะถูกแฮก' : 'ยังไม่พบจุดเสี่ยงชัดเจน'}</h2>
     <p class="muted">${cats.length ? 'เรียงจากน่าจะเป็นมากไปน้อย ผลนี้มาจากคำตอบของคุณเอง ไม่ใช่คำตัดสินของ X' : 'อาจเป็นการตรวจจับผิดพลาดของระบบอัตโนมัติ (false positive) หรือมีบางข้อที่ยังไม่ได้ติ๊ก'}</p>
     ${cats.length ? `<div class="list result">${cats.map(c => `
       <div class="rowi" style="--c:${CATS[c].c}">
@@ -1076,7 +1110,7 @@ function renderResult(a) {
           ${picks(c).length ? `<span class="why">จากที่คุณเลือก: ${esc(picks(c).join(', '))}</span>` : ''}
           <span class="meta">ควรทำ: ${esc(CATS[c].todo)}</span>
         </div>
-        <a class="btn sm ghost" href="${CATS[c].url || RULES}" target="_blank" rel="noopener">อ่านกฎ ↗</a>
+        <a class="btn sm ghost" href="${CATS[c].url || RULES}" target="_blank" rel="noopener">${c === 'mislabel' ? 'ดูที่ X ยอมรับ ↗' : 'อ่านกฎ ↗'}</a>
       </div>`).join('')}</div>` : ''}
     <div class="card nextsteps">
       <h3>ขั้นต่อไป</h3>
@@ -1098,6 +1132,8 @@ function renderMail() {
   $('#fPurposeKey').value = purposeKeyOf(a);
   renderTranslateLinks();
   $('#fTone').value = toneOf(a);
+  $('#lockGate').hidden = !GATE_ST.includes(a.status);
+  $('#fScreenDone').checked = !!a.form.screendone;
   const cats = score(a.answers);
   renderFormFields(); renderToneNote();
   $('#mailBasis').textContent = (a.status === 'rejected' ? 'สถานะ "อุทธรณ์ไม่ผ่าน": ช่องเล่าเหตุการณ์ต้องเป็นข้อมูลใหม่ที่ยังไม่เคยแจ้ง ถ้าเป็นข้อมูลเดิมแทบไม่มีโอกาส · ' : '') + (cats.length ? `อ้างอิงผลประเมิน: ${cats.slice(0, 3).map(c => CATS[c].th).join(', ')}` : 'ยังไม่มีผลประเมิน ระบบจะเขียนแบบกว้าง ๆ (ทำแบบประเมินก่อนจะได้ข้อความที่ตรงกว่า)');
@@ -1114,9 +1150,10 @@ function renderFormFields() {
     <div class="ff"><span>${k}</span><code>${v ? esc(v) : '<span class="muted">ยังไม่ได้กรอก</span>'}</code>${v ? `<button class="btn sm ghost" data-copy="${esc(v)}">คัดลอก</button>` : ''}</div>`).join('');
 }
 function renderToneNote() {
-  const a = acc(), tone = toneOf(a), risky = score(a.answers).some(c => c !== 'security');
+  const a = acc(), tone = toneOf(a), risky = score(a.answers).some(c => c !== 'security' && !CATS[c].notViolation);
   const [c, msg] = tone === 'admit' ? ['var(--c-amber)', 'แนวนี้คือการยอมรับกับ X ว่าทำผิดกฎจริง ควรเลือกเมื่อทำจริงเท่านั้น']
     : tone === 'hacked' ? ['var(--c-teal)', 'ก่อนส่ง ให้กู้รหัสผ่านผ่านหน้า "ลืมรหัสผ่าน" ของ X และเปลี่ยนรหัสอีเมลก่อน']
+    : tone === 'mislabel' ? ['var(--c-blue)', 'ใช้เมื่อบัญชีไม่มีภาพ 18+ จริงเท่านั้น ถ้ามีภาพ 18+ ให้ปิดด้วยการตั้งค่า Mark media as sensitive แทน เพราะการบอกว่าโดนติดป้ายผิดทั้งที่มีจริง จะทำให้คำอุทธรณ์ครั้งต่อไปไม่น่าเชื่อ']
     : risky ? ['var(--c-red)', 'ผลประเมินพบจุดที่น่าจะผิดกฎ ถ้าคุณทำจริง การบอกว่าไม่ได้ทำมักไม่ผ่าน และทำให้คำอุทธรณ์ครั้งต่อไปน่าเชื่อน้อยลง'] : ['', ''];
   $('#toneNote').style.setProperty('--c', c); $('#toneNote').textContent = msg;
 }
@@ -1147,7 +1184,7 @@ const PV_SETUP = [
   ['pass', 'ใช้รหัสผ่านที่ไม่ซ้ำกับเว็บอื่น', 'ถ้าเคยกรอกรหัสในเว็บเช็คคนส่องหรือปั๊มฟอล ให้เปลี่ยนทันที'],
   ['apps', 'ถอนสิทธิ์แอปภายนอกที่ไม่ใช้', 'Settings and privacy → Security and account access → Apps and sessions'],
   ['profile', 'กรอกรูปโปรไฟล์และไบโอให้ครบ', 'บัญชีที่ไม่มีรูปและไบโอ ถูกมองว่าเป็นบอทได้ง่ายกว่า'],
-  ['media', 'ตั้งค่าเนื้อหาละเอียดอ่อน (ถ้าโพสต์ภาพ 18+ หรือภาพรุนแรง)', 'Settings and privacy → Privacy and safety → Your posts → Mark media you post as sensitive · ไม่เคยโพสต์ให้ติ๊กผ่านได้เลย'],
+  ['media', 'ตั้งค่าเนื้อหาละเอียดอ่อน (ถ้าโพสต์ภาพ 18+ หรือภาพรุนแรง)', 'Settings and privacy → Privacy and safety → Your posts → Mark media you post as sensitive · ถ้าไม่เคยโพสต์ภาพแบบนั้น ต้องปิดตัวเลือกนี้ไว้ (เปิดไว้จะทำให้ทั้งบัญชีถูกติดป้าย) แล้วติ๊กผ่าน'],
   ['cleanup', 'ลบโพสต์แลกฟอล/เรียกยอด และออกจากกลุ่มแลกยอด', 'ค่อย ๆ ทำทีละน้อย อย่าลบหรืออันฟอลทีละมาก ๆ ในครั้งเดียว'],
 ];
 const PV_DO = [
@@ -1198,6 +1235,7 @@ const SB_RECOVER = [
   'ถอนสิทธิ์แอปภายนอกที่ไม่รู้จัก ที่ Settings → Security and account access → Apps and sessions',
   'ถ้าโพสต์ภาพ 18+ ให้เปิดตัวเลือก Mark media as sensitive และเอาภาพแบบนั้นออกจากรูปโปรไฟล์/หน้าปก',
   'ผ่านไป 2 สัปดาห์แล้วยังไม่หาย ค่อยร่างคำอุทธรณ์ส่งให้ X',
+  'ถ้าข้อ 4 (โปรไฟล์มีคำเตือน) ผิดปกติ แต่ไม่ได้โพสต์ภาพ 18+ เลย อาจเป็นการติดป้ายผิดที่ X ยอมรับแล้ว ยื่นอุทธรณ์ได้ทันทีด้วยแนวทาง "ถูกติดป้ายผิด"',
 ];
 function renderShadow() {
   if (!$('#sbHandle').value) $('#sbHandle').value = acc().handle;
@@ -1235,7 +1273,10 @@ function renderShadow() {
   const when = a.shadow?.at ? `บันทึกผลล่าสุด ${fmtDate(a.shadow.at)}` : '';
   const days = a.shadow?.at ? Math.floor((Date.now() - a.shadow.at) / 864e5) : 0;
   const reset = done ? `<button class="linkbtn inline" data-sbreset>เริ่มเช็ครอบใหม่</button> <span class="muted">(ผลรอบนี้จะเก็บไว้ในประวัติ)</span>` : '';
-  const setSt = a !== scratch && a.status !== 'shadowban' ? `<button class="btn sm" data-setst="shadowban">ตั้งสถานะ @${esc(a.handle)} เป็น "ติดเงา"</button>` : '';
+  // a profile warning points to the sensitive-label case, the other three to a plain shadowban
+  const target = res.profile === 'bad' && bad.length === 1 ? 'sensitive' : 'shadowban';
+  const setSt = a !== scratch && a.status !== target
+    ? `<button class="btn sm" data-setst="${target}">ตั้งสถานะ @${esc(a.handle)} เป็น "${STATUS[target].th}"</button>` : '';
   const due = bad.length && days >= 3 ? `<p class="note" style="--c:var(--c-teal);margin:0 0 12px"><b>ผ่านมา ${days} วันแล้ว ถึงเวลาเช็คซ้ำ</b> กด "เริ่มเช็ครอบใหม่" ด้านล่าง แล้วเช็คทั้ง 4 ข้ออีกครั้ง เพื่อดูว่าอาการหายหรือยัง</p>` : '';
   $('#sbSummary').innerHTML = (!done
     ? `<h3>ผลการเช็ค</h3><p class="muted" style="margin:0">ยังไม่ได้บันทึกผล กด "ปกติ" หรือ "ผิดปกติ" ในแต่ละข้อหลังจากเช็คแล้ว</p>`
@@ -1333,7 +1374,8 @@ function sanitizeAccounts(list) {
     const ans = plainObj(x.answers), f = plainObj(x.form), b = blank();
     const form = {};
     for (const k of ['email', 'name', 'purpose', 'details', 'thai']) if (str(f[k])) form[k] = str(f[k]);
-    if (['mistake', 'admit', 'hacked'].includes(f.tone)) form.tone = f.tone;
+    if (['mistake', 'admit', 'hacked', 'mislabel'].includes(f.tone)) form.tone = f.tone;
+    if (f.screendone === true) form.screendone = true;
     if (own(PURPOSES, f.purposekey)) form.purposekey = f.purposekey;
     const q = {};
     for (const [k, v] of Object.entries(plainObj(ans.q))) if (/^\d+$/.test(k) && QUESTIONS[k] && v === true) q[k] = true;
@@ -1474,6 +1516,7 @@ $('#fPurposeKey').innerHTML = Object.entries(PURPOSES).map(([k, [th]]) => `<opti
 for (const id of ['fEmail', 'fName', 'fPurpose', 'fPurposeKey', 'fTone', 'fDetails', 'fThai'])
   $('#' + id).addEventListener('input', e => { acc().form[id.slice(1).toLowerCase()] = e.target.value; save(); renderFormFields(); renderToneNote(); renderTranslateLinks(); });
 $('#sbHandle').addEventListener('input', renderShadow);
+$('#fScreenDone').addEventListener('change', e => { acc().form.screendone = e.target.checked; save(); $('#genErr').textContent = ''; });
 $('#newsSearch').addEventListener('input', e => { newsQuery = e.target.value; renderNews(); });
 $('#mailOut').addEventListener('input', () => { renderCharCount(); $('#thStale').hidden = !$('#mailTh').dataset.has; });
 
@@ -1488,8 +1531,15 @@ function appealInputError(f) {
   if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) return 'รูปแบบอีเมลไม่ถูกต้อง';
   return '';
 }
+// locked-type cases: X's own emails say the fix is the on-screen flow after login, and appeals get an automated "not enough" reply
+const GATE_ST = ['locked', 'rejected', 'limited'];
 $('#gen').onclick = () => {
-  const a = acc(), err = appealInputError(a.form);
+  const a = acc();
+  if (GATE_ST.includes(a.status) && !a.form.screendone) {
+    $('#genErr').textContent = 'ติ๊กยืนยันในกล่องสีส้มก่อน: ทำตามขั้นตอนบนหน้าจอของ X ให้จบก่อนอุทธรณ์';
+    return $('#fScreenDone').focus();
+  }
+  const err = appealInputError(a.form);
   $('#genErr').textContent = err;
   if (err) return (a.form.details?.trim() || !a.form.thai?.trim() ? $('#fDetails') : $('#trTo')).focus();
   const write = () => {
@@ -1555,7 +1605,8 @@ if (location.hash === '#test') {
   console.assert(Object.keys(STATUS).every(k => STEPS[k]), 'every status has steps');
   const asked = QUIZ.flatMap(s => s.reason ? [] : QUESTIONS.map((q, i) => i).filter(i => s.qs ? s.qs.includes(i) : s.cats.includes(QUESTIONS[i][0]) && !QUIZ.some(o => o.qs?.includes(i))));
   console.assert(asked.length === QUESTIONS.length && new Set(asked).size === QUESTIONS.length, 'every question is asked exactly once', asked);
-  console.assert(QUIZ.flatMap(s => s.cats || []).sort().join() === Object.keys(CATS).sort().join(), 'every category is asked in the quiz');
+  console.assert([...new Set(QUIZ.flatMap(s => s.cats || []))].sort().join() === Object.keys(CATS).sort().join(), 'every category is asked in the quiz');
+  console.assert(toneOf({...blank(), answers: {reason: '', q: {26: true}}}) === 'mislabel', 'cosplay-only answers default to the mislabel appeal');
   const imp = sanitizeAccounts([{handle: 'ok_1', status: '__proto__', answers: {reason: 'constructor', q: {constructor: true}}}, {handle: '<b>'}]);
   console.assert(imp.length === 1 && imp[0].status === 'unsure' && !imp[0].answers.reason && !Object.keys(imp[0].answers.q).length, 'import drops prototype keys and bad handles', imp);
   console.log('self-check done');
